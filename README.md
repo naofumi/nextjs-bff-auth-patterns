@@ -74,11 +74,11 @@ cd backend
 rake styles:copy
 ```
 
-## Authentication Notes
+## Authentication Patterns
 
 ### Session Auth
 
-Authentication is handled by regular Rails sessions. Next.js transparently proxies cookies between the browser and the Rails server. 
+Authentication is handled by regular Rails sessions. Next.js blindly proxies cookies between the browser and the Rails server, without ever modifying the cookie contents. 
 
 * We use Rails ERB views for the login page. Rails creates a regular Rails session (database-based session) that is configured for cross-subdomain use.
 * When fetching inside server components, "Cookie" headers from the Browser request are transferred without modification to the request to the Rails server.
@@ -93,6 +93,8 @@ Authentication is handled by regular Rails sessions. Next.js transparently proxi
 * In summary, Next.js pages tap into the Rails session state. Moving between Next.js and ERB is seamless.
 
 ### Token Auth
+
+Authentication is handled by a token-based system on Rails. Next.js blindly stores Tokens inside an http-only cookie on the browser and sends them with every request to the Rails server, without ever modifying the contents.
 
 Token-based authentication is often used in microservices architectures.
 
@@ -109,10 +111,11 @@ Token-based authentication is often used in microservices architectures.
 
 ### Token Auth with Redis
 
-* This is almost identical to the Token Auth above. The difference is that instead of storing the token issued by Rails on login inside an http-only cookie, we store the token inside Redis.
-* For the Redis key, we create a random session_id. This session_id is stored inside an http-only cookie.
-* When sending requests from Next.js to the Rails server, Next.js will get the token Redis using the session_id from the cookie as the key. It will attach the token inside the "Authorization" header.
-* This pattern essentially creates an extra session between the browser and Next.js in addition to the Rails-issued session.
+Next.js creates a session to manage authentication between the browser and Next.js. The session uses a Redis database for storage. The Rails-issued token is stored inside this session.
+
+* Next.js creates a session using a random session_id UUID value. The session_id is stored inside an http-only cookie on the browser.
+* The token issued by Rails on login is stored inside in Redis using the session_id as the key.
+* When sending requests from Next.js to the Rails server, Next.js will get the token from Redis using the session_id from the cookie as the key. It will attach the token inside the "Authorization" header.
 * The security benefit of using Redis is that the token does not touch the browser. However, since the session_id is stored inside an http-only cookie, and sending an active session_id to the Next.js server is enough to gain access to the Rails server, the benefits of using Redis may be limited
 * Note that if Next.js is breached, the attacker may steal session_ids and tokens from the Redis database for a large number of users.
 
