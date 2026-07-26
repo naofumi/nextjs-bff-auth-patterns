@@ -1,0 +1,23 @@
+@layer utilities {
+    .mt-6 {
+        margin-top: 24px;
+    }
+
+    .w-md {
+        width: 448px;
+    }
+
+    .w-full {
+        width: 100%;
+    }
+
+    .mx-auto {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .px-2 {
+        padding: 8px;
+    }
+
+}

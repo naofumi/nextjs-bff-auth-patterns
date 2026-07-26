@@ -1,0 +1,20 @@
+:root {
+    --white-color: #FFFFFF;
+    --black-color: #000000;
+    --gray-color: #AAAAAA;
+    --gray-light-color: #EEEEEE;
+    --primary-color: #ea580c;
+    --primary-light-color: #f5a68b;
+    --rails-color: #D30001;
+    --next-color: #000000;
+    --react-color: #61DAFB;
+    --sidebar-width: 250px;
+    --session-auth-color: #24945E;
+    --token-auth-color: #303740;
+    --token-auth-redis-color: #D0443E;
+}
+
+body {
+    font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", sans-serif;
+    --webit-font-smoothing: antialised;
+}

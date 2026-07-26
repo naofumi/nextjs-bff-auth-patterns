@@ -1,0 +1,16 @@
+development:
+  frontend_origin: "https://app.localhost"
+  frontend_host: "https://app.localhost"
+  backend_host: "https://api.app.localhost"
+  cookie_domain: ".app.localhost"
+  cookie_secure: true
+
+test:
+  frontend_origin: "http://localhost:3000"
+  frontend_host: "http://localhost:3000"
+  backend_host: "http://localhost:3001"
+
+production:
+  frontend_origin: <%= ENV["FRONTEND_ORIGIN"] %>
+  frontend_host: <%= ENV["FRONTEND_HOST"] %>
+  backend_host: <%= ENV["BACKEND_HOST"] %>

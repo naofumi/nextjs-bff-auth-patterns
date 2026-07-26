@@ -1,0 +1,11 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  token_digest: <%= Digest::SHA256.hexdigest("token-one") %>
+  expires_at: <%= 1.day.from_now %>
+  user: sazae
+
+two:
+  token_digest: <%= Digest::SHA256.hexdigest("token-two") %>
+  expires_at: <%= 1.day.from_now %>
+  user: tarao

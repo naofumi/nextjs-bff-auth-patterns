@@ -1,0 +1,17 @@
+<% content_for :title, "Editing post" %>
+
+<main class="main">
+  <h1 class="head1 head1--technology">
+    Rails ERB with Session Auth
+  </h1>
+  <h2 class="head2 mt-6">
+    Post Edit
+  </h2>
+
+  <div class="controls-box">
+    <div></div>
+    <div><%= link_to "編集を中止する", post_path(@post), class: "link link--primary" %></div>
+  </div>
+  <%= render "form", post: @post %>
+</main>
+

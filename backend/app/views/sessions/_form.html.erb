@@ -1,0 +1,13 @@
+<%= form_with(url: session_path, method: :post) do |form| %>
+  <div class="attributes-grid mt-6">
+    <%= form.label :email, "Email", class: "attributes-grid__label" %>
+    <%= form.text_field :email, class: "input attributes-grid__value" %>
+    <%= form.label :password, "Password", class: "attributes-grid__label" %>
+    <%= form.password_field :password, class: "input attributes-grid__value" %>
+  </div>
+
+<div class="controls-box mt-6">
+  <div></div>
+  <%= form.submit "ログイン", class: "btn btn--sm btn--primary" %>
+</div>
+<% end %>

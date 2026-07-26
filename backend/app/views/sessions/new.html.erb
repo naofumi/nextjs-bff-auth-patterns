@@ -1,0 +1,15 @@
+<% content_for :title, "New session" %>
+
+<main class="main">
+  <div class="card w-md mx-auto">
+    <h1 class="head1">Login <span class="head1--technology">for Session Auth</span></h1>
+
+    <% if @errors %>
+      <% @errors.each do |error| %>
+        <div style="color: red"><%= error %></div>
+      <% end %>
+    <% end %>
+
+    <%= render "form" %>
+  </div>
+</main>

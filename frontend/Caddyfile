@@ -1,0 +1,9 @@
+https://app.localhost {
+	tls internal
+	reverse_proxy 127.0.0.1:3000
+}
+
+https://api.app.localhost {
+	tls internal
+	reverse_proxy 127.0.0.1:3001
+}

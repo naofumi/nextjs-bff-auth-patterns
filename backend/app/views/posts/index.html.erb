@@ -1,0 +1,35 @@
+<p style="color: green; position: absolute;"><%= notice %></p>
+
+<% content_for :title, "Posts" %>
+
+<main class="main">
+  <h1 class="head1 head1--technology">
+    Rails ERB with Session Auth
+  </h1>
+  <p class="subtitle">
+    Authentication using Rails session cookies.
+  </p>
+
+  <h2 class="head2 mt-6">Posts</h2>
+
+  <table class="table mt-6" id="posts">
+    <thead>
+    <tr>
+      <th>ID</th>
+      <th>Title</th>
+      <th>Created At</th>
+      <th></th>
+    </tr>
+    </thead>
+    <tbody>
+    <% @posts.each do |post| %>
+      <tr>
+        <td><%= post.id %></td>
+        <td><%= post.title %></td>
+        <td><%= l post.created_at, format: :long %></td>
+        <td><%= link_to "詳細", post_path(post), class: "link link--primary" %></td>
+      </tr>
+    <% end %>
+    </tbody>
+  </table>
+</main>

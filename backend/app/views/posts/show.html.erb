@@ -1,0 +1,31 @@
+<% content_for :title, "Posts" %>
+<p style="color: green; position: absolute;"><%= notice %></p>
+
+<main class="main">
+  <h1 class="head1 head1--technology">
+    Rails ERB with Session Auth
+  </h1>
+  <h2 class="head2 mt-6">
+    Post Detail
+  </h2>
+
+  <div class="controls-box">
+    <div><%= link_to "Posts一覧に戻る", posts_path, class: "link link--primary link--back" %></div>
+    <div><%= link_to "編集する", edit_post_path(@post), class: "link link--primary" %></div>
+  </div>
+
+  <div class="attributes-grid mt-6">
+    <div class="attributes-grid__label">ID:</div>
+    <div class="attributes-grid__value"><%= @post.id %></div>
+    <div class="attributes-grid__label">Title:</div>
+    <div class="attributes-grid__value">
+      <%= link_to tag.span(@post.title, class: "inputable"), edit_post_path(@post), class: "link--plain" %>
+    </div>
+    <div class="attributes-grid__label">Create At:</div>
+    <div class="attributes-grid__value"><%= l @post.created_at %></div>
+    <div class="attributes-grid__label">Body:</div>
+    <div class="attributes-grid__value">
+      <%= link_to tag.span(@post.body, class: "inputable"), edit_post_path(@post), class: "link--plain" %>
+    </div>
+  </div>
+</main>

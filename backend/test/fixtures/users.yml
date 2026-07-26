@@ -1,0 +1,11 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+sazae:
+  name: Sazae
+  email: sazae@example.com
+  password_digest: <%= BCrypt::Password.create("password") %>
+
+tarao:
+  name: Tarao
+  email: tarao@example.com
+  password_digest: <%= BCrypt::Password.create("password") %>
