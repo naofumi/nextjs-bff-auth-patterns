@@ -1,7 +1,8 @@
 import { BrowserRouter, Route, Routes } from "react-router-dom"
 import { NotFoundPage } from "./pages/NotFoundPage"
-import { PostPage } from "./pages/PostPage"
-import { PostsPage } from "./pages/PostsPage"
+import { PostPage } from "./pages/posts/PostPage"
+import { PostsPage } from "./pages/posts/PostsPage"
+import { PostEditPage } from "./pages/posts/PostEditPage"
 
 export function App() {
   return (
@@ -9,6 +10,7 @@ export function App() {
       <Routes>
         <Route path="/posts" element={<PostsPage />} />
         <Route path="/posts/:postId" element={<PostPage />} />
+        <Route path="/posts/:postId/edit" element={<PostEditPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </BrowserRouter>

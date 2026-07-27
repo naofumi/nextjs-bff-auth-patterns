@@ -9,7 +9,7 @@ class ApplicationController < ActionController::Base
   private
 
     def delay_response
-      sleep 0.3
+      sleep 0.2
     end
 
     def log_request_info

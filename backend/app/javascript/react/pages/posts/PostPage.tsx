@@ -1,23 +1,17 @@
-import {useEffect, useState} from "react"
 import {Link, useParams} from "react-router-dom"
-import {fetchPost} from "../api/posts"
-import type {Post} from "../types/Post"
-import LoaderScreen from "../components/LoaderScreen"
+import LoaderScreen from "../../components/LoaderScreen"
+import {useDataFetch} from "../../utilities/hooks"
+
+export type Post = {
+  id: number
+  title: string
+  body: string
+  createdAt: string
+}
 
 export function PostPage() {
   const {postId} = useParams()
-  const [post, setPost] = useState<Post>()
-  const [error, setError] = useState<string>()
-
-  useEffect(() => {
-    if (!postId) return
-
-    fetchPost(postId)
-      .then(setPost)
-      .catch((reason: unknown) => {
-        setError(reason instanceof Error ? reason.message : "Unable to load the post")
-      })
-  }, [postId])
+  const post = useDataFetch<Post>(`/posts/${postId}`)
 
   if (!post) return <LoaderScreen />
 
@@ -33,18 +27,17 @@ export function PostPage() {
         <div><Link to={`/posts/${post.id}/edit`} className="link link--primary">編集する</Link></div>
       </div>
 
-      {error && <p role="alert">{error}</p>}
       <div className="attributes-grid mt-6">
         <div className="attributes-grid__label">ID:</div>
         <div className="attributes-grid__value">{post.id}</div>
         <div className="attributes-grid__label">Title:</div>
-        <div className="attributes-grid__value">{post.title}</div>
+        <div className="attributes-grid__value"><Link to={`/posts/${post.id}/edit`} className="link--plain"><span className="inputable">{post.title}</span></Link></div>
         <div className="attributes-grid__label">Created At:</div>
         <div className="attributes-grid__value">
           {new Date(post.createdAt).toLocaleString()}
         </div>
         <div className="attributes-grid__label">Body:</div>
-        <div className="attributes-grid__value">{post.body}</div>
+        <div className="attributes-grid__value"><Link to={`/posts/${post.id}/edit`} className="link--plain"><span className="inputable">{post.body}</span></Link></div>
       </div>
     </main>
   )
