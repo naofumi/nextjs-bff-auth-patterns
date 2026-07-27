@@ -1,6 +1,15 @@
 ## Next.js Authentication Patterns
 
-This is a repository to investigate Next.js authentication patterns. 
+This is a repository to investigate Next.js authentication patterns. We will look into the following aspects:
+
+* Which pattern should we use for a simple setup?
+* Which pattern allows us to seamlessly share sessions between different frontend technology stacks?
+   * Traditional server-rendered pages.
+   * SPAs.
+   * SSR or RSC-based Next.js applications.
+* Can we simplify our current authentication setup?
+
+The aim is to provide guidance for developers who are choosing an authentication pattern for their Next.js frontend.
 
 ## Setup
 
