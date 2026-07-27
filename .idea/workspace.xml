@@ -72,7 +72,7 @@
     "run.code.analysis.last.selected.profile": "pProject Default",
     "settings.editor.selected.configurable": "configurable.group.appearance",
     "to.speed.mode.migration.done": "true",
-    "ts.external.directory.path": "/Users/nao/Applications/IntelliJ IDEA 2025.3.2.app/Contents/plugins/javascript-plugin/jsLanguageServicesImpl/external",
+    "ts.external.directory.path": "/Users/nao/ProgrammingProjects/NextJS/antipatterns/next-authentication-patterns/frontend/node_modules/typescript/lib",
     "vue.rearranger.settings.migration": "true"
   },
   "keyToStringList": {
@@ -121,6 +121,17 @@
       </list>
     </option>
   </component>
+  <component name="RunManager">
+    <configuration default="true" type="JetRunConfigurationType">
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration default="true" type="KotlinStandaloneScriptRunConfigurationType">
+      <option name="filePath" />
+      <method v="2" />
+    </configuration>
+  </component>
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
@@ -145,7 +156,8 @@
       <workItem from="1785113657545" duration="75000" />
       <workItem from="1785113746759" duration="118000" />
       <workItem from="1785113880927" duration="27000" />
-      <workItem from="1785113925205" duration="1060000" />
+      <workItem from="1785113925205" duration="1115000" />
+      <workItem from="1785115057578" duration="4174000" />
     </task>
     <task id="LOCAL-00001" summary="Stuff for FE">
       <option name="closed" value="true" />
@@ -387,7 +399,15 @@
       <option name="project" value="LOCAL" />
       <updated>1785114690640</updated>
     </task>
-    <option name="localTasksCounter" value="31" />
+    <task id="LOCAL-00031" summary="Update README">
+      <option name="closed" value="true" />
+      <created>1785115030587</created>
+      <option name="number" value="00031" />
+      <option name="presentableId" value="LOCAL-00031" />
+      <option name="project" value="LOCAL" />
+      <updated>1785115030587</updated>
+    </task>
+    <option name="localTasksCounter" value="32" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -426,6 +446,7 @@
     <MESSAGE value="Small fix" />
     <MESSAGE value="Small improvements" />
     <MESSAGE value="Change domain names" />
-    <option name="LAST_COMMIT_MESSAGE" value="Change domain names" />
+    <MESSAGE value="Update README" />
+    <option name="LAST_COMMIT_MESSAGE" value="Update README" />
   </component>
 </project>

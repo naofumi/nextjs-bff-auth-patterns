@@ -90,16 +90,19 @@ rake styles:copy
 Authentication is handled by regular Rails sessions. Next.js blindly proxies cookies between the browser and the Rails server, without ever modifying the cookie contents. 
 
 * We use Rails ERB views for the login page. Rails creates a regular Rails session (database-based session) that is configured for cross-subdomain use.
-* When fetching inside server components, "Cookie" headers from the Browser request are transferred without modification to the request to the Rails server.
-* When fetching inside server actions, the "Set-cookie" headers from the Rails response are transferred without modification to the response to the browser.
-* Note that Server Components do not allow you to set cookies. Creating new cookies and changing their values can only happen inside server actions or Route Handlers. Therefore, we avoid cookie-based sessions where the session content is stored inside the cookie (we currently use database-based sessions).
+* When sending requests inside server components or server actions, "Cookie" headers from the Browser ⇒ Next.js request are transferred without modification to the Next.js ⇒ Rails request.
+* Additionally, when receiving responses inside server actions, the "Set-cookie" headers from the Rails ⇒ Next.js response are transferred without modification to the Next.js ⇒ Browser response.
+* Note that Server Components do not allow you to set cookies. Setting cookies can only happen inside server actions or Route Handlers. 
+  * Therefore, we avoid session schemes where the cookie payload will change. For example, if the cookie payload is a JWT containing session information, this may change frequently. Instead, we use opaque session IDs that will not change for the duration of the session (for example, database-based session IDs).
 * We protect Rails sessions with CSRF tokens.
-  * On non-GET requests, CSRF tokens are fetched just before sending non-GET requests to Rails. 
+  * On non-GET requests, CSRF tokens are fetched from Rails just before sending non-GET requests to Rails. 
   * We do this both for Server Actions and direct fetches from the client.
-* Requests between the browser and Next.js send cookie-based credentials and require CSRF protection. Note that while Server Actions provide CSRF protection, Route Handlers do not.
-* We can send fetch requests from the browser directly to the Rails server since we are using session-based authentication. Note that the subdomains are different, so we use subdomain session cookies and set CORS
-* This essentially extends the Rails-issued session to browser, using Next.js as a proxy.
-* In summary, Next.js pages tap into the Rails session state. Moving between Next.js and ERB is seamless.
+* Browser ⇒ Next.js non-GET requests will send cookie-based credentials and require CSRF protection. Note that while Server Actions provide CSRF protection, Route Handlers do not.
+* Direct Browser ⇒ Rails requests are possible since the browser holds Rails session cookies. Note that the subdomains are different, so we use subdomain session cookies and set CORS to allow browsers on the Next.js subdomain to access Rails..
+* In summary, Next.js pages tap into the Rails session state. 
+  * Next.js extends Rails-issued session cookies to the browser. 
+  * Moving between different frontend tech stacks is seamless.
+  * The authentication state is always synchronized since there is only one session.
 
 ### Token Auth
 
