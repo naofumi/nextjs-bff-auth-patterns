@@ -93,7 +93,7 @@ Authentication is handled by regular Rails sessions. Next.js blindly proxies coo
 * When sending requests inside server components or server actions, "Cookie" headers from the Browser ⇒ Next.js request are transferred without modification to the Next.js ⇒ Rails request.
 * Additionally, when receiving responses inside server actions, the "Set-cookie" headers from the Rails ⇒ Next.js response are transferred without modification to the Next.js ⇒ Browser response.
 * Note that Server Components do not allow you to set cookies. Setting cookies can only happen inside server actions or Route Handlers. 
-  * Therefore, we avoid session schemes where the cookie payload will change. For example, if the cookie payload is a JWT containing session information, this may change frequently. Instead, we use opaque session IDs that will not change for the duration of the session (for example, database-based session IDs).
+  * Therefore, we avoid session schemes where the cookie payload will change. For example, if the cookie payload is a JWT containing session information, this may change frequently, especially if we are storing "last accessed at" information to keep expiration times short without degrading the user experience. Instead, we use opaque session IDs that will not change for the duration of the session (for example, database-based session IDs).
 * We protect Rails sessions with CSRF tokens.
   * On non-GET requests, CSRF tokens are fetched from Rails just before sending non-GET requests to Rails. 
   * We do this both for Server Actions and direct fetches from the client.

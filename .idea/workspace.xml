@@ -158,7 +158,7 @@
       <workItem from="1785113746759" duration="118000" />
       <workItem from="1785113880927" duration="27000" />
       <workItem from="1785113925205" duration="1115000" />
-      <workItem from="1785115057578" duration="4961000" />
+      <workItem from="1785115057578" duration="6600000" />
     </task>
     <task id="LOCAL-00001" summary="Stuff for FE">
       <option name="closed" value="true" />
@@ -424,7 +424,15 @@
       <option name="project" value="LOCAL" />
       <updated>1785120902824</updated>
     </task>
-    <option name="localTasksCounter" value="34" />
+    <task id="LOCAL-00034" summary="Added React SPA to Rails">
+      <option name="closed" value="true" />
+      <created>1785122163067</created>
+      <option name="number" value="00034" />
+      <option name="presentableId" value="LOCAL-00034" />
+      <option name="project" value="LOCAL" />
+      <updated>1785122163067</updated>
+    </task>
+    <option name="localTasksCounter" value="35" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -465,6 +473,7 @@
     <MESSAGE value="Change domain names" />
     <MESSAGE value="Update README" />
     <MESSAGE value="Fix issue in development" />
-    <option name="LAST_COMMIT_MESSAGE" value="Fix issue in development" />
+    <MESSAGE value="Added React SPA to Rails" />
+    <option name="LAST_COMMIT_MESSAGE" value="Added React SPA to Rails" />
   </component>
 </project>
