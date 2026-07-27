@@ -1,10 +1,10 @@
-import { useEffect, useState } from "react"
-import { Link, useParams } from "react-router-dom"
-import { fetchPost } from "../api/posts"
-import type { Post } from "../types/Post"
+import {useEffect, useState} from "react"
+import {Link, useParams} from "react-router-dom"
+import {fetchPost} from "../api/posts"
+import type {Post} from "../types/Post"
 
 export function PostPage() {
-  const { postId } = useParams()
+  const {postId} = useParams()
   const [post, setPost] = useState<Post>()
   const [error, setError] = useState<string>()
 
@@ -18,6 +18,8 @@ export function PostPage() {
       })
   }, [postId])
 
+  if (!post) return <div>Loading...</div>
+
   return (
     <main className="main">
       <h1 className="head1 head1--technology">
@@ -26,26 +28,23 @@ export function PostPage() {
       <h2 className="head2 mt-6">Post Detail</h2>
 
       <div className="controls-box">
-        <Link className="link link--primary link--back" to="/posts">
-          Posts一覧に戻る
-        </Link>
+        <div><Link className="link link--primary link--back" to="/posts">Posts一覧に戻る</Link></div>
+        <div><Link to={`/posts/${post.id}/edit`} className="link link--primary">編集する</Link></div>
       </div>
 
       {error && <p role="alert">{error}</p>}
-      {post && (
-        <div className="attributes-grid mt-6">
-          <div className="attributes-grid__label">ID:</div>
-          <div className="attributes-grid__value">{post.id}</div>
-          <div className="attributes-grid__label">Title:</div>
-          <div className="attributes-grid__value">{post.title}</div>
-          <div className="attributes-grid__label">Created At:</div>
-          <div className="attributes-grid__value">
-            {new Date(post.createdAt).toLocaleString()}
-          </div>
-          <div className="attributes-grid__label">Body:</div>
-          <div className="attributes-grid__value">{post.body}</div>
+      <div className="attributes-grid mt-6">
+        <div className="attributes-grid__label">ID:</div>
+        <div className="attributes-grid__value">{post.id}</div>
+        <div className="attributes-grid__label">Title:</div>
+        <div className="attributes-grid__value">{post.title}</div>
+        <div className="attributes-grid__label">Created At:</div>
+        <div className="attributes-grid__value">
+          {new Date(post.createdAt).toLocaleString()}
         </div>
-      )}
+        <div className="attributes-grid__label">Body:</div>
+        <div className="attributes-grid__value">{post.body}</div>
+      </div>
     </main>
   )
 }
