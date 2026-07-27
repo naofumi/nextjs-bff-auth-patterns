@@ -9,7 +9,6 @@ gem "sqlite3", ">= 2.1"
 # Use the Puma web server [https://github.com/puma/puma]
 gem "puma", ">= 5.0"
 # Use JavaScript with ESM import maps [https://github.com/rails/importmap-rails]
-gem "importmap-rails"
 # Hotwire's SPA-like page accelerator [https://turbo.hotwired.dev]
 gem "turbo-rails"
 # Hotwire's modest JavaScript framework [https://stimulus.hotwired.dev]
@@ -70,3 +69,5 @@ gem "rack-cors", "~> 3.0"
 # Use a session store that uses a stable token in the cookie.
 # It's challenging to frequently change cookie value in Next.js
 gem 'activerecord-session_store'
+
+gem "jsbundling-rails", "~> 1.3"

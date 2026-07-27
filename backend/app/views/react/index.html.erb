@@ -1,0 +1,6 @@
+<% content_for :title, "Rails React" %>
+<% content_for :javascript do %>
+  <%= javascript_include_tag "react", "data-turbo-track": "reload", type: "module" %>
+<% end %>
+
+<div id="react-root"></div>
