@@ -2,9 +2,10 @@ import { useEffect, useState } from "react"
 import { Link } from "react-router-dom"
 import { fetchPosts } from "../api/posts"
 import type { Post } from "../types/Post"
+import LoaderScreen from "../components/LoaderScreen"
 
 export function PostsPage() {
-  const [posts, setPosts] = useState<Post[]>([])
+  const [posts, setPosts] = useState<Post[]>()
   const [error, setError] = useState<string>()
 
   useEffect(() => {
@@ -15,13 +16,15 @@ export function PostsPage() {
       })
   }, [])
 
+  if (!posts) return <LoaderScreen />
+
   return (
     <main className="main">
       <h1 className="head1 head1--technology">
-        Rails React with Session Auth
+        Rails React SPA with Session Auth
       </h1>
       <p className="subtitle">
-        React and the Rails JSON endpoints share the Rails session cookie.
+        Authentication using Rails session cookies.
       </p>
 
       <h2 className="head2 mt-6">Posts</h2>

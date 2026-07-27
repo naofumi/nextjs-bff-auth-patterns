@@ -1,4 +1,5 @@
-import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom"
+import { BrowserRouter, Route, Routes } from "react-router-dom"
+import { NotFoundPage } from "./pages/NotFoundPage"
 import { PostPage } from "./pages/PostPage"
 import { PostsPage } from "./pages/PostsPage"
 
@@ -8,7 +9,7 @@ export function App() {
       <Routes>
         <Route path="/posts" element={<PostsPage />} />
         <Route path="/posts/:postId" element={<PostPage />} />
-        <Route path="*" element={<Navigate replace to="/posts" />} />
+        <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </BrowserRouter>
   )

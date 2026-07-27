@@ -60,7 +60,7 @@
     "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
     "junie.onboarding.icon.badge.shown": "true",
     "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "/Users/nao/ProgrammingProjects/NextJS/antipatterns/client-fetch/frontend/app",
+    "last_opened_file_path": "/Users/nao/ProgrammingProjects/NextJS/antipatterns/next-authentication-patterns/backend/app/javascript/react/components",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
@@ -93,11 +93,11 @@
   </component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/backend/app/javascript/react/components" />
       <recent name="$PROJECT_DIR$/frontend/app" />
       <recent name="$PROJECT_DIR$/frontend/app/token_auth" />
       <recent name="$PROJECT_DIR$/frontend/app/server_actions" />
       <recent name="$PROJECT_DIR$/frontend/app/token_auth/posts" />
-      <recent name="$PROJECT_DIR$/frontend/app/client_bff/posts/[postId]" />
     </key>
     <key name="es6.move.members.recent.items">
       <recent name="$PROJECT_DIR$/frontend/app/utilities/token_fetch.ts" />
@@ -158,7 +158,7 @@
       <workItem from="1785113746759" duration="118000" />
       <workItem from="1785113880927" duration="27000" />
       <workItem from="1785113925205" duration="1115000" />
-      <workItem from="1785115057578" duration="7004000" />
+      <workItem from="1785115057578" duration="8555000" />
     </task>
     <task id="LOCAL-00001" summary="Stuff for FE">
       <option name="closed" value="true" />
@@ -448,7 +448,15 @@
       <option name="project" value="LOCAL" />
       <updated>1785134824831</updated>
     </task>
-    <option name="localTasksCounter" value="37" />
+    <task id="LOCAL-00037" summary="Small fixes to React side">
+      <option name="closed" value="true" />
+      <created>1785135301649</created>
+      <option name="number" value="00037" />
+      <option name="presentableId" value="LOCAL-00037" />
+      <option name="project" value="LOCAL" />
+      <updated>1785135301649</updated>
+    </task>
+    <option name="localTasksCounter" value="38" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -491,6 +499,7 @@
     <MESSAGE value="Fix issue in development" />
     <MESSAGE value="Added React SPA to Rails" />
     <MESSAGE value="Update Readme" />
-    <option name="LAST_COMMIT_MESSAGE" value="Update Readme" />
+    <MESSAGE value="Small fixes to React side" />
+    <option name="LAST_COMMIT_MESSAGE" value="Small fixes to React side" />
   </component>
 </project>

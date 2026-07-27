@@ -2,6 +2,7 @@ import {useEffect, useState} from "react"
 import {Link, useParams} from "react-router-dom"
 import {fetchPost} from "../api/posts"
 import type {Post} from "../types/Post"
+import LoaderScreen from "../components/LoaderScreen"
 
 export function PostPage() {
   const {postId} = useParams()
@@ -18,7 +19,7 @@ export function PostPage() {
       })
   }, [postId])
 
-  if (!post) return <div>Loading...</div>
+  if (!post) return <LoaderScreen />
 
   return (
     <main className="main">

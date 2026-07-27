@@ -308,7 +308,12 @@
         left: 0;
         width: 100%;
         height: 100%;
-        background-color: var(--white-color);
+        background-color: color-mix(
+                in srgb,
+                var(--white-color) 50%,
+                transparent
+        );
+        z-index: 100;
         display: flex;
         align-items: center;
         justify-content: center;
