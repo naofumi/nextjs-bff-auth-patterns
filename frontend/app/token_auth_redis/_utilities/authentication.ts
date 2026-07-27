@@ -4,7 +4,7 @@ import {cookies} from "next/headers"
 import {redirect} from "next/navigation"
 import {getRedis} from "@/app/_lib/redis"
 
-export const TOKEN_AUTH_REDIS_SESSION_COOKIE_NAME = "auth_token_redis"
+export const TOKEN_AUTH_REDIS_SESSION_COOKIE_NAME = "next_auth_token_redis_session"
 export const TOKEN_AUTH_REDIS_SESSION_KEY_PREFIX = "auth-token:"
 
 export async function authTokenRedisOrRedirectToLogin() {

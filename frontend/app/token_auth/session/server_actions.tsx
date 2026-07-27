@@ -4,6 +4,7 @@ import 'server-only'
 import {cookies} from "next/headers"
 import {redirect} from "next/navigation"
 import {fetchDataFromRailsForServerWithTokenAuth} from "@/app/token_auth/server_components/fetcher"
+import {TOKEN_AUTH_SESSION_COOKIE_NAME} from "@/app/token_auth/_utilities/authentication"
 
 export async function handleTokenAuthLoginAction(formData: FormData) {
   const email = formData.get('email') as string
@@ -21,10 +22,10 @@ export async function handleTokenAuthLoginAction(formData: FormData) {
   })
   const cookieStore = await cookies()
   if (data.error) {
-    cookieStore.delete('auth_token')
+    cookieStore.delete(TOKEN_AUTH_SESSION_COOKIE_NAME)
     redirect("/token_auth/session/new")
   } else {
-    cookieStore.set('auth_token', data.auth_token, {
+    cookieStore.set(TOKEN_AUTH_SESSION_COOKIE_NAME, data.auth_token, {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production" || process.env.NODE_ENV === "development",
       sameSite: "lax",
@@ -39,7 +40,7 @@ export async function handleTokenAuthLogoutAction() {
     method: "DELETE",
   })
   const cookieStore = await cookies()
-  cookieStore.delete('auth_token')
+  cookieStore.delete(TOKEN_AUTH_SESSION_COOKIE_NAME)
 
   redirect("/token_auth/session/new")
 }
