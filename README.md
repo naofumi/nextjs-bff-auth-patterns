@@ -6,11 +6,11 @@ This is a repository to investigate Next.js authentication patterns.
 
 Caddy is used for development with secure cookies and cross-subdomain communication.
 
-The development proxy exposes the frontend and Rails API as HTTPS subdomains of
-`app.localhost`:
+The development proxy exposes the frontend and Rails API as technology-specific
+HTTPS subdomains of `app.localhost`:
 
-- Frontend: `https://app.localhost`
-- Rails API: `https://api.app.localhost`
+- Next.js frontend: `https://next.app.localhost`
+- Rails API: `https://rails.app.localhost`
 - Shared cookie domain: `.app.localhost`
 
 The `.localhost` names resolve to the loopback interface in modern browsers, so
@@ -50,15 +50,15 @@ npm run redis:up
 
 On its first run, Caddy creates a local certificate authority and may ask for
 permission to add it to the system trust store. Visit
-`https://app.localhost`; do not use the direct `localhost:3000` URL when testing
-secure cookies.
+`https://next.app.localhost`; do not use the direct `localhost:3000` URL when
+testing secure cookies.
 
 These shared, non-secret development defaults are checked into
 `.env.development`:
 
 ```dotenv
-NEXT_PUBLIC_FRONTEND_HOST=https://app.localhost
-NEXT_PUBLIC_BACKEND_HOST=https://api.app.localhost
+NEXT_PUBLIC_FRONTEND_HOST=https://next.app.localhost
+NEXT_PUBLIC_BACKEND_HOST=https://rails.app.localhost
 BACKEND_INTERNAL_HOST=http://127.0.0.1:3001
 REDIS_URL=redis://:local-dev-password@localhost:6379
 ```

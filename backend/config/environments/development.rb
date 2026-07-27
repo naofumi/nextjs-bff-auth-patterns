@@ -4,7 +4,7 @@ Rails.application.configure do
   # Settings specified here will take precedence over those in config/application.rb.
 
   # Caddy exposes the Rails server on this local development hostname.
-  config.hosts << "api.app.localhost"
+  config.hosts << "rails.app.localhost"
 
   # Make code changes take effect immediately without server restart.
   config.enable_reloading = true

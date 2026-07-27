@@ -1,7 +1,7 @@
 development:
-  frontend_origin: "https://app.localhost"
-  frontend_host: "https://app.localhost"
-  backend_host: "https://api.app.localhost"
+  frontend_origin: "https://next.app.localhost"
+  frontend_host: "https://next.app.localhost"
+  backend_host: "https://rails.app.localhost"
   cookie_domain: ".app.localhost"
   cookie_secure: true
 
