@@ -87,7 +87,7 @@ rake styles:copy
 
 ### Session Auth
 
-Authentication is handled by regular Rails sessions. Next.js blindly proxies cookies between the browser and the Rails server, without ever modifying the cookie contents. 
+This scheme uses regular Rails sessions. Next.js proxies cookies between the browser and the Rails server, without ever modifying the cookie contents. 
 
 * We use Rails ERB views for the login page. Rails creates a regular Rails session (database-based session) that is configured for cross-subdomain use.
 * When sending requests inside server components or server actions, "Cookie" headers from the Browser ⇒ Next.js request are transferred without modification to the Next.js ⇒ Rails request.
@@ -106,7 +106,7 @@ Authentication is handled by regular Rails sessions. Next.js blindly proxies coo
 
 ### Token Auth
 
-Authentication is handled by a token-based system on Rails. Next.js blindly stores Tokens inside an http-only cookie on the browser and sends them with every request to the Rails server, without ever modifying the contents.
+This scheme uses a stateful token-based authentication system where session state is stored on Rails. Next.js reads tokens from an http-only cookie on the browser and sends them with every request to the Rails server, without ever modifying the contents.
 
 Token-based authentication is often used in microservices architectures.
 
@@ -121,6 +121,14 @@ Token-based authentication is often used in microservices architectures.
 * This essentially extends the Rails-issued, token-based session to browser, using Next.js as a proxy.
 * Since this is independent of session-based authentication, the login state will not be shared between Next.js and Rails ERB views.
 
+#### Issues with using Stateless Tokens
+
+In the Token Auth example above, we relied on the Rails server to implement stateful token creation and validation. However, it is also common to generate a JWT token on the Rails server. JWT tokens can be validated based on their signature, and they store session data internally in their payloads.
+
+However, React Server Components can make this approach difficult if the session state changes frequently. React Server Components do not allow cookies to be set when rendering pages. Therefore, for example, storing a "last accessed at" value in the session is impractical since the session state needs to be updated on every request, but the updated JWT will not be stored in the browser cookie.
+
+Therefore, using stateless tokens is not recommended if the JWT payload changes frequently, unless you implement a separate refresh mechanism.
+
 ### Token Auth with Redis
 
 Next.js creates a session to manage authentication between the browser and Next.js. The session uses a Redis database for storage. The Rails-issued token is stored inside this session.
@@ -130,6 +138,11 @@ Next.js creates a session to manage authentication between the browser and Next.
 * When sending requests from Next.js to the Rails server, Next.js will get the token from Redis using the session_id from the cookie as the key. It will attach the token inside the "Authorization" header.
 * The security benefit of using Redis is that the token does not touch the browser. However, since the session_id is stored inside an http-only cookie, and sending an active session_id to the Next.js server is enough to gain access to the Rails server, the benefits of using Redis may be limited
 * Note that if Next.js is breached, the attacker may steal session_ids and tokens from the Redis database for a large number of users.
+
+### Summary
+
+* We believe that premature introduction of authentication mechanisms, libraries and third party authentication services can make things overly complicated.
+* The Session Auth and Token Auth patterns above simply extend the reach of Rails-based authentication beyond the Next.js server and to the browser. Next.js itself does not provide any sessions or authentication. We believe that this approach, where Next.js does as little as possible, is often the most robust.
 
 ## References
 
