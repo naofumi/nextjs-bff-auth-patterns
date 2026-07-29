@@ -17,8 +17,8 @@ export default function ClientPostsPage() {
     <>
       <SidebarForTokenAuth me={me} selected="token_auth_client_fetch"/>
       <PostsPageContent posts={posts}
-                        title="Client Fetch with Token Auth"
-                        description="Browser requests pass through Route Handlers. Tokens stored inside cookies are attached to authorization headers before forwarding requests to Rails."
+                        title="Client Fetch with Browser-Held Token Proxy"
+                        description="Rails issues a bearer token stored in an HTTP-only browser cookie; Next.js Route Handlers relay it in the Authorization header."
                         pathPrefix="/token_auth/client_fetch" />
     </>
   );

@@ -1,15 +1,14 @@
 ## Next.js Authentication Patterns
 
-This is a repository to investigate Next.js authentication patterns. We will look into the following aspects:
+This is a repository to investigate authentication patterns when using Next.js as a BFF and Rails as the backend. We will look into the following aspects:
 
-* Which pattern should we use for a simple setup?
+* What does a simple pattern look like versus a complex one?
 * Which pattern allows us to seamlessly share sessions between different frontend technology stacks?
    * Traditional server-rendered pages.
    * SPAs.
    * SSR or RSC-based Next.js applications.
-* Can we simplify our current authentication setup?
-
-The aim is to provide guidance for developers who are choosing an authentication pattern for their Next.js frontend.
+ 
+The core argument is that **your Rails backend already has authentication. Does Next.js really need another authentication system?**
 
 ## Setup
 
@@ -85,64 +84,108 @@ rake styles:copy
 
 ## Authentication Patterns
 
-### Session Auth
+### The Session Cookie Proxy pattern
 
-This scheme uses regular Rails sessions. Next.js proxies cookies between the browser and the Rails server, without ever modifying the cookie contents. 
+This scheme uses regular Rails sessions. Next.js proxies cookies between the browser and the Rails server, without modifying the cookie contents.
 
-* We use Rails ERB views for the login page. Rails creates a regular Rails session (database-based session) that is configured for cross-subdomain use.
+* We use Rails ERB views for the login page. Rails creates a regular Rails session configured for cross-subdomain use.
 * When sending requests inside server components or server actions, "Cookie" headers from the Browser ⇒ Next.js request are transferred without modification to the Next.js ⇒ Rails request.
 * Additionally, when receiving responses inside server actions, the "Set-cookie" headers from the Rails ⇒ Next.js response are transferred without modification to the Next.js ⇒ Browser response.
 * Note that Server Components do not allow you to set cookies. Setting cookies can only happen inside server actions or Route Handlers. 
-  * Therefore, we avoid session schemes where the cookie payload will change. For example, if the cookie payload is a JWT containing session information, this may change frequently, especially if we are storing "last accessed at" information to keep expiration times short without degrading the user experience. Instead, we use opaque session IDs that will not change for the duration of the session (for example, database-based session IDs).
-* We protect Rails sessions with CSRF tokens.
-  * On non-GET requests, CSRF tokens are fetched from Rails just before sending non-GET requests to Rails. 
-  * We do this both for Server Actions and direct fetches from the client.
-* Browser ⇒ Next.js non-GET requests will send cookie-based credentials and require CSRF protection. Note that while Server Actions provide CSRF protection, Route Handlers do not.
-* Direct Browser ⇒ Rails requests are possible since the browser holds Rails session cookies. Note that the subdomains are different, so we use subdomain session cookies and set CORS to allow browsers on the Next.js subdomain to access Rails..
-* In summary, Next.js pages tap into the Rails session state. 
-  * Next.js extends Rails-issued session cookies to the browser. 
-  * Moving between different frontend tech stacks is seamless.
-  * The authentication state is always synchronized since there is only one session.
+  * We avoid session schemes where the cookie payload will change. For example, when you use `:cookie_store` for the Rails `cookie.session_store`, session data is stored inside the session cookie payload and will frequently change. Instead, we use opaque session IDs that can remain constant even when session content changes (in our case, we use `:active_record_store`).
+* CSRF protection is mandatory on Browser ⇒ Next.js, Next.js ⇒ Rails and Browser ⇒ Rails requests.
+  * For Browser ⇒ Next.js non-GET requests, we use Server Actions which provide origin-based CSRF protection. Note that if we had used Route Handlers, these do not have CSRF protection built-in, and we would need to add this manually.
+  * For non-GET Browser ⇒ Rails and Next.js ⇒ Rails requests, we fetch CSRF tokens from Rails before sending non-GET requests to Rails. These are added to the "X-CSRF-Token" request header. 
+  * CSRF protection is mandatory on Rails because it accepts direct access from browsers and not only server-to-server traffic.
+* Direct Browser ⇒ Rails requests are possible since the browser holds Rails session cookies. Note that the subdomains are different, so we use subdomain session cookies and set CORS to allow browsers on the Next.js subdomain to access Rails.
 
-### Token Auth
+This pattern has the following characteristics:
 
-This scheme uses a stateful token-based authentication system where session state is stored on Rails. Next.js reads tokens from an http-only cookie on the browser and sends them with every request to the Rails server, without ever modifying the contents.
+* Next.js does not create its own session. We only use Rails sessions. 
+* Sharing authentication state between Next.js and other technologies that use Rails sessions is seamless and always synchronized.
+
+### The Browser-Held Token Proxy pattern
+
+This pattern uses Rails-issued tokens. Next.js reads tokens from an HttpOnly cookie on the browser and sends them with every request to the Rails server.
 
 Token-based authentication is often used in microservices architectures.
 
-* We have implemented a token-based authentication system on the Rails server that manages authentication and expiry.
-  * A User can have more than one active token session.
-  * Rails will return the token on successful login.
-  * Next.js will store the token inside an http-only browser cookie.
-* When sending requests from Next.js to the Rails server, Next.js will get the token from the request cookie and attach it to the request to the Rails server inside the "Authorization" header.
-* Sending fetch requests directly from the browser to the Rails server is impossible because the browser will not have access to the token stored inside an http-only cookie.
-* Instead, fetch requests from the browser are sent to Route Handler endpoints. Route Handlers will get the token from the request cookie and forward the request to the Rails server after attaching this inside the "Authorization" header.
-* Note that since requests between Next.js and Rails do not use cookies, CSRF protection is unnecessary. Authentication between the browser and Next.js is cookie-based, however, so this will require CSRF protection. Note that while Server Actions provide CSRF protection, Route Handlers do not so we have implemented our own.
-* This essentially extends the Rails-issued, token-based session to browser, using Next.js as a proxy.
-* Since this is independent of session-based authentication, the login state will not be shared between Next.js and Rails ERB views.
+* On successful login, the Rails server issues a token and sends it to Next.js. Next.js stores the token inside an HttpOnly cookie on the browser.
+* On Next.js ⇒ Rails requests, Next.js will read the token from the cookie and attach it to the request in the "Authorization" header.
+* Client-side requests (Browser ⇒ Rails) need to pass through the Route Handler since the Browser cannot read the HttpOnly cookie. The Browser ⇒ Next.js request sends the cookie to the Route Handler. Inside the Next.js (Route Handler) ⇒ Rails request, Next.js will read the token from the cookie and attach it to the request in the "Authorization" header. 
+* CSRF protection is mandatory for the Browser ⇒ Next.js request but is unnecessary for the Next.js ⇒ Rails request.
+  * Route Handlers do not provide CSRF protection, so we implemented our own origin-based guard.
+  * The Next.js ⇒ Rails request does not involve cookies and does not need CSRF protection.
 
-#### Issues with using Stateless Tokens
+This pattern has the following characteristics:
 
-In the Token Auth example above, we relied on the Rails server to implement stateful token creation and validation. However, it is also common to generate a JWT token on the Rails server. JWT tokens can be validated based on their signature, and they store session data internally in their payloads.
+* Next.js does not create its own session. We only use Rails-issued tokens.
+* Authentication state is not automatically shared between Next.js and other technologies that use Rails sessions.
 
-However, React Server Components can make this approach difficult if the session state changes frequently. React Server Components do not allow cookies to be set when rendering pages. Therefore, for example, storing a "last accessed at" value in the session is impractical since the session state needs to be updated on every request, but the updated JWT will not be stored in the browser cookie.
+### The Server-Held Token Proxy pattern
 
-Therefore, using stateless tokens is not recommended if the JWT payload changes frequently, unless you implement a separate refresh mechanism.
+In addition to Rails-issued tokens, Next.js creates a separate session that uses a Redis database to store session state. Tokens are retrieved from the session and relayed to the Rails server in the Authorization header.
 
-### Token Auth with Redis
-
-Next.js creates a session to manage authentication between the browser and Next.js. The session uses a Redis database for storage. The Rails-issued token is stored inside this session.
-
-* Next.js creates a session using a random session_id UUID value. The session_id is stored inside an http-only cookie on the browser.
-* The token issued by Rails on login is stored inside in Redis using the session_id as the key.
-* When sending requests from Next.js to the Rails server, Next.js will get the token from Redis using the session_id from the cookie as the key. It will attach the token inside the "Authorization" header.
-* The security benefit of using Redis is that the token does not touch the browser. However, since the session_id is stored inside an http-only cookie, and sending an active session_id to the Next.js server is enough to gain access to the Rails server, the benefits of using Redis may be limited
-* Note that if Next.js is breached, the attacker may steal session_ids and tokens from the Redis database for a large number of users.
+* On successful login, Rails issues a token and sends it to Next.js. 
+  * Next.js creates a session identified by a session_id. The session_id is stored inside an HttpOnly cookie on the browser.
+  * The token is stored inside the session.
+* On Next.js ⇒ Rails requests, Next.js will read the token from the session and attach it to the "Authorization" header.
+* Client-side requests (Browser ⇒ Rails) need to pass through the Route Handler since the Browser cannot access the token. The Browser ⇒ Next.js request sends the session_id to the Route Handler. Inside the Next.js (Route Handler) ⇒ Rails request, Next.js will read the token from the session and attach it to the request in the "Authorization" header.
+* CSRF protection is mandatory for the Browser ⇒ Next.js request but is unnecessary for the Next.js ⇒ Rails request.
+    * Route Handlers do not provide CSRF protection, so we implemented our own origin-based guard.
+    * The Next.js ⇒ Rails request does not involve cookies and does not need CSRF protection.
+* You can revoke access by deleting the session entry in Redis. This is in addition to revoking the token on the Rails side.
+* The Rails-issued token can be fully kept out of the browser. However, attackers who steal the cookie can still use the session_id to impersonate the user.
+* Note that if Next.js is breached, the attacker can steal session information and hence tokens for a large number of users.
 
 ### Summary
 
-* We believe that premature introduction of authentication mechanisms, libraries and third party authentication services can make things overly complicated.
-* The Session Auth and Token Auth patterns above simply extend the reach of Rails-based authentication beyond the Next.js server and to the browser. Next.js itself does not provide any sessions or authentication. We believe that this approach, where Next.js does as little as possible, is often the most robust.
+<table>
+  <thead>
+    <tr>
+      <th>Pattern</th>
+      <th>Credential held by the browser</th>
+      <th>State held by Next.js</th>
+      <th>Direct Browser ⇒ Rails requests</th>
+      <th>Shares Rails authentication state</th>
+      <th>Relative complexity</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Session Cookie Proxy</td>
+      <td>Rails session ID in an HttpOnly cookie</td>
+      <td>None</td>
+      <td>Yes</td>
+      <td>Yes, automatically</td>
+      <td>Low</td>
+    </tr>
+    <tr>
+      <td>Browser-Held Token Proxy</td>
+      <td>Rails-issued token in an HttpOnly cookie</td>
+      <td>None</td>
+      <td>No; requests must pass through Next.js</td>
+      <td>No, not automatically</td>
+      <td>Medium</td>
+    </tr>
+    <tr>
+      <td>Server-Held Token Proxy</td>
+      <td>Next.js session ID in an HttpOnly cookie</td>
+      <td>Rails-issued token and session data in Redis</td>
+      <td>No; requests must pass through Next.js</td>
+      <td>No, not automatically</td>
+      <td>High</td>
+    </tr>
+  </tbody>
+</table>
+
+* If the Session Cookie Proxy pattern matches your needs, this is the simplest approach. It also allows you to share authentication state seamlessly among different technologies.
+* The Browser-Held Token Proxy pattern gives you token-based authentication, while keeping the approach simple.
+* The Server-Held Token Proxy pattern introduces a second session and increases complexity, but may be necessary for additional security and flexibility.
+
+A Next.js BFF adds another server boundary, but it does not necessarily require another authentication boundary. If Rails already owns the user session, forwarding that session may be simpler and more coherent than creating a parallel session in Next.js.
+
+Also, third-party libraries or authentication platforms tend to include session management capabilities that you might not need. Beware, since they may add unnecessary complexity to your application.
 
 ## References
 

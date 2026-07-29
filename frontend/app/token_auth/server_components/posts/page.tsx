@@ -21,8 +21,8 @@ export default async function PostsPage() {
   return <>
     <SidebarForTokenAuth me={me} selected="token_auth_server_components"/>
     <PostsPageContent posts={posts}
-                      description="Tokens stored inside cookies are attached to authorization headers for requests to Rails."
-                      title="Server Components with Token Auth"
+                      description="Rails issues a bearer token stored in an HTTP-only browser cookie; Next.js relays it in the Authorization header."
+                      title="Server Components with Browser-Held Token Proxy"
                       pathPrefix="/token_auth/server_components" />
   </>
 }

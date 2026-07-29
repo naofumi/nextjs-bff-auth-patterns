@@ -40,7 +40,7 @@ export default function PostEdit({params}: { params: Promise<{ postId: string }>
     <>
       <SidebarForSessionAuth me={me} selected="session_auth_client_fetch"/>
       <PostEditPageContent post={post}
-                           title="ClientFetch with Session Auth"
+                           title="Client Fetch with Session Cookie Proxy"
                            pathPrefix="/session_auth/client_fetch"
                            handlerType="onSubmit"
                            formHandler={handleSubmitActionForClientFetch} />

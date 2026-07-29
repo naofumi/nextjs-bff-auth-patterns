@@ -23,8 +23,8 @@ export default async function PostsPage() {
   return <>
     <SidebarForTokenAuthRedis me={me} selected="token_auth_redis_server_components"/>
     <PostsPageContent posts={posts}
-                      description="Tokens stored inside Redis are attached authorization headers for requests to Rails."
-                      title="Server Components with Token Auth – Redis"
+                      description="Next.js stores the Rails token server-side (Redis) and relays it to Rails in the Authorization header."
+                      title="Server Components with Server-Held Token Proxy"
                       pathPrefix="/token_auth_redis/server_components" />
   </>
 }

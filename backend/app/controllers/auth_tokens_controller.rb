@@ -6,7 +6,7 @@ class AuthTokensController < ApplicationController
     if user
       render json: { auth_token: user.auth_token_sessions.generate! }
     else
-      render json: { error: "Invalid email or password" }, status: :unprocessable_entity
+      render json: { error: "Invalid email or password" }, status: :unprocessable_content
     end
   end
 

@@ -29,7 +29,7 @@ export default async function PostEdit({params}: { params: Promise<{ postId: str
     <>
       <SidebarForTokenAuthRedis me={me} selected="token_auth_redis_server_components"/>
       <PostEditPageContent post={post}
-                           title="Server Components with Token Auth – Redis"
+                           title="Server Components with Server-Held Token Proxy"
                            pathPrefix="/token_auth_redis/server_components"
                            handlerType="action"
                            formHandler={updatePostActionWithTokenAuthRedis} />

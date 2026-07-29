@@ -16,8 +16,8 @@ export default function ClientPostsPage() {
     <>
       <SidebarForSessionAuth me={me} selected="session_auth_client_fetch"/>
       <PostsPageContent posts={posts}
-                        title="Client Fetch with Session Auth"
-                        description="Browser directly fetches data from Rails using session cookie."
+                        title="Client Fetch with Session Cookie Proxy"
+                        description="Browser directly sends client-side requests to Rails with the session cookie."
                         pathPrefix="/session_auth/client_fetch" />
     </>
   );

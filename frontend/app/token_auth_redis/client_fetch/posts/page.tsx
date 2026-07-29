@@ -17,8 +17,8 @@ export default function ClientPostsPage() {
     <>
       <SidebarForTokenAuthRedis me={me} selected="token_auth_redis_client_fetch"/>
       <PostsPageContent posts={posts}
-                        title="Client Fetch with Token Auth – Redis"
-                        description="Browser requests pass through Route Handlers. Tokens stored inside Redis are attached to authorization headers before forwarding requests to Rails."
+                        title="Client Fetch with Server-Held Token Proxy"
+                        description="Next.js stores the Rails token server-side (Redis). Next.js Route Handlers relay it to Rails in the Authorization header."
                         pathPrefix="/token_auth_redis/client_fetch" />
     </>
   );

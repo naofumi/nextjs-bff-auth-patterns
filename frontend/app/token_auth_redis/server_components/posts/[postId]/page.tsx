@@ -28,7 +28,7 @@ export default async function Post({params}: {params: Promise<{postId: string}>}
     <>
       <SidebarForTokenAuthRedis me={me} selected="token_auth_redis_server_components"/>
       <PostPageContent post={post}
-                       title="Server Components with Token Auth – Redis"
+                       title="Server Components with Server-Held Token Proxy"
                        pathPrefix="/token_auth_redis/server_components"/>
     </>
   );

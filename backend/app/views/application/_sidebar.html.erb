@@ -3,21 +3,21 @@
   <div class="sidebar">
     <nav class="top-navigation">
       <div class="top-navigation__section">
-        <div class="top-navigation__section-title">Session Auth</div>
+        <div class="top-navigation__section-title">Session Cookie Proxy</div>
         <%= link_to 'Rails (ERB)', root_path, class: class_names("top-navigation__link top-navigation__link--session-auth", "top-navigation__link--selected": !request.path.start_with?("/react")) %>
         <%= link_to 'Rails (React)', "/react/posts", class: class_names("top-navigation__link top-navigation__link--session-auth", "top-navigation__link--selected": request.path.start_with?("/react")), data: { turbo: false } %>
         <%= link_to 'Server Components', "#{frontend_host}/session_auth/server_components/posts", class: "top-navigation__link top-navigation__link--session-auth", data: { turbo: false } %>
         <%= link_to 'Client Fetch (Direct)', "#{frontend_host}/session_auth/client_fetch/posts", class: "top-navigation__link top-navigation__link--session-auth", data: { turbo: false } %>
       </div>
       <div class="top-navigation__section">
-        <div class="top-navigation__section-title">Token Auth</div>
+        <div class="top-navigation__section-title">Browser-Held Token Proxy</div>
         <%= link_to 'Server Components', "#{frontend_host}/token_auth/server_components/posts", class: "top-navigation__link top-navigation__link--token-auth", data: { turbo: false } %>
-        <%= link_to 'Client Fetch (via BFF)', "#{frontend_host}/token_auth/client_fetch/posts", class: "top-navigation__link top-navigation__link--token-auth", data: { turbo: false } %>
+        <%= link_to 'Client Fetch (via Route Handlers)', "#{frontend_host}/token_auth/client_fetch/posts", class: "top-navigation__link top-navigation__link--token-auth", data: { turbo: false } %>
       </div>
       <div class="top-navigation__section">
-        <div class="top-navigation__section-title">Token Auth – Redis</div>
+        <div class="top-navigation__section-title">Server-Held Token Proxy</div>
         <%= link_to 'Server Components', "#{frontend_host}/token_auth_redis/server_components/posts", class: "top-navigation__link top-navigation__link--token-auth-redis", data: { turbo: false } %>
-        <%= link_to 'Client Fetch (via BFF)', "#{frontend_host}/token_auth_redis/client_fetch/posts", class: "top-navigation__link top-navigation__link--token-auth-redis", data: { turbo: false } %>
+        <%= link_to 'Client Fetch (via Route Handlers)', "#{frontend_host}/token_auth_redis/client_fetch/posts", class: "top-navigation__link top-navigation__link--token-auth-redis", data: { turbo: false } %>
       </div>
     </nav>
     <div class="px-2 w-full">

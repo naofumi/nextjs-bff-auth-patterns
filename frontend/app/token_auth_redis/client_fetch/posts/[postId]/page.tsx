@@ -16,7 +16,7 @@ export default function Post({params}: {params: Promise<{postId: string}>}) {
     <>
       <SidebarForTokenAuth me={me} selected="token_auth_redis_client_fetch"/>
       <PostPageContent post={post}
-                       title="Client Fetch with Token Auth – Redis"
+                       title="Client Fetch with Server-Held Token Proxy"
                        pathPrefix="/token_auth_redis/client_fetch"/>
     </>
   );

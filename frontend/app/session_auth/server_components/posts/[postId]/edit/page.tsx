@@ -27,7 +27,7 @@ export default async function PostEdit({params}: { params: Promise<{ postId: str
     <>
       <SidebarForSessionAuth me={me} selected="session_auth_server_components"/>
       <PostEditPageContent post={post}
-                           title="Server Components with Session Auth"
+                           title="Server Components with Session Cookie Proxy"
                            pathPrefix="/session_auth/server_components"
                            handlerType="action"
                            formHandler={handleSubmitActionWithSessionAuth} />

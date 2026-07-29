@@ -23,8 +23,8 @@ export default async function PostsPage() {
     <>
       <SidebarForSessionAuth me={me} selected="session_auth_server_components"/>
       <PostsPageContent posts={posts}
-                        title="Server Components with Session Auth"
-                        description="Next.js proxies session cookie between the browser and Rails."
+                        title="Server Components with Session Cookie Proxy"
+                        description="Rails owns the session; Next.js forwards the Rails session cookie unchanged."
                         pathPrefix="/session_auth/server_components" />
     </>
   );

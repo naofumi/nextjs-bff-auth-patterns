@@ -19,7 +19,7 @@ export default function Post({params}: { params: Promise<{ postId: string }> }) 
     <>
       <SidebarForSessionAuth me={me} selected="session_auth_client_fetch"/>
       <PostPageContent post={post}
-                       title="Client Fetch with Session Auth"
+                       title="Client Fetch with Session Cookie Proxy"
                        pathPrefix="/session_auth/client_fetch"/>
     </>
   );

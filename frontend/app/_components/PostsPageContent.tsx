@@ -14,7 +14,7 @@ export default function PostsPageContent(
     <h1 className="head1 head1--technology">
       {title}
     </h1>
-    <p className="subtitle">{description}</p>
+    <p className="subtitle mt-6">{description}</p>
     <h2 className="head2 mt-6">Posts</h2>
 
     <table className="table mt-6">

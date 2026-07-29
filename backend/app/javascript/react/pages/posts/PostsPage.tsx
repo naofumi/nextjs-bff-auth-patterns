@@ -18,8 +18,8 @@ export function PostsPage() {
       <h1 className="head1 head1--technology">
         Rails React SPA with Session Auth
       </h1>
-      <p className="subtitle">
-        Authentication using Rails session cookies.
+      <p className="subtitle mt-6">
+        React SPA Authentication using Rails sessions.
       </p>
 
       <h2 className="head2 mt-6">Posts</h2>

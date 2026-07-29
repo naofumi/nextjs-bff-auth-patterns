@@ -38,6 +38,7 @@
 
     .top-navigation__section-title {
         font-weight: bold;
+        padding: 8px 0;
     }
 
     .top-navigation__link {
@@ -46,7 +47,7 @@
         color: var(--black-color);
         display: flex;
         align-items: center;
-        padding: 8px 16px;
+        padding: 4px 16px;
 
         &:hover {
             color: var(--primary-color);
@@ -190,6 +191,7 @@
     .head1 {
         font-size: 36px;
         font-weight: bold;
+        line-height: 1.2;
     }
 
     .head1--technology {

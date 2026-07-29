@@ -19,7 +19,7 @@ export default function SidebarContent({selected, children}: { selected: Selecte
   return (<div className="sidebar">
     <nav className="top-navigation">
       <div className="top-navigation__section">
-        <div className="top-navigation__section-title">Session Auth</div>
+        <div className="top-navigation__section-title">Session Cookie Proxy</div>
         <a href={`${process.env.NEXT_PUBLIC_BACKEND_HOST}/posts`}
            className={`top-navigation__link top-navigation__link--session-auth`}>Rails (ERB)</a>
         <a href={`${process.env.NEXT_PUBLIC_BACKEND_HOST}/react/posts`}
@@ -32,22 +32,22 @@ export default function SidebarContent({selected, children}: { selected: Selecte
           Fetch (Direct)</Link>
       </div>
       <div className="top-navigation__section">
-        <div className="top-navigation__section-title">Token Auth</div>
+        <div className="top-navigation__section-title">Browser-Held Token Proxy</div>
         <Link href="/token_auth/server_components/posts"
               className={`top-navigation__link top-navigation__link--token-auth ${selected === 'token_auth_server_components' ? 'top-navigation__link--selected' : ''}`}>Server
           Components</Link>
         <Link href="/token_auth/client_fetch/posts"
               className={`top-navigation__link top-navigation__link--token-auth ${selected === 'token_auth_client_fetch' ? 'top-navigation__link--selected' : ''}`}>Client
-          Fetch (via BFF)</Link>
+          Fetch (via Route Handlers)</Link>
       </div>
       <div className="top-navigation__section">
-        <div className="top-navigation__section-title">Token Auth – Redis</div>
+        <div className="top-navigation__section-title">Server-Held Token Proxy</div>
         <Link href="/token_auth_redis/server_components/posts"
               className={`top-navigation__link top-navigation__link--token-auth-redis ${selected === 'token_auth_redis_server_components' ? 'top-navigation__link--selected' : ''}`}>Server
           Components</Link>
         <Link href="/token_auth_redis/client_fetch/posts"
               className={`top-navigation__link top-navigation__link--token-auth-redis ${selected === 'token_auth_redis_client_fetch' ? 'top-navigation__link--selected' : ''}`}>Client
-          Fetch (via BFF)</Link>
+          Fetch (via Route Handlers)</Link>
       </div>
     </nav>
     <div className="px-2 w-full">

@@ -22,13 +22,13 @@ type Me = {
 }
 
 export function usePosts() {
-  return useApiData<Posts>("/posts", fetchFromRailsForClient, `${process.env.NEXT_PUBLIC_BACKEND_HOST}/session/new`)
+  return useApiData<Posts>("/posts", fetchFromRailsForClient, `/session_auth/session/new`)
 }
 
 export function usePost(postId: number) {
-  return useApiData<Post>(`/posts/${postId}`, fetchFromRailsForClient, `${process.env.NEXT_PUBLIC_BACKEND_HOST}/session/new`)
+  return useApiData<Post>(`/posts/${postId}`, fetchFromRailsForClient, `/session_auth/session/new`)
 }
 
 export function useMe() {
-  return useApiData<Me>("/me", fetchFromRailsForClient, `${process.env.NEXT_PUBLIC_BACKEND_HOST}/session/new`)
+  return useApiData<Me>("/me", fetchFromRailsForClient, `/session_auth/session/new`)
 }

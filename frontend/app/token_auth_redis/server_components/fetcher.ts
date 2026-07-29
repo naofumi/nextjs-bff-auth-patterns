@@ -33,6 +33,7 @@ async function fetchOptions(options: Options) {
   const optionsForFetch: RequestInit = {
     headers: {
       accept: "application/json",
+      "x-forwarded-proto": "https",
     },
     method: options.method || "GET",
   }

@@ -31,6 +31,7 @@ async function fetchOptions(options: Options) {
       accept: "application/json",
     },
     method: options.method || "GET",
+    credentials: "same-origin",
   }
   if (options.body) {
     optionsForFetch.body = options.body

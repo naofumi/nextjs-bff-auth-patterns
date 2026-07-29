@@ -26,7 +26,7 @@ export default async function Post({params}: { params: Promise<{ postId: string 
     <>
       <SidebarForSessionAuth me={me} selected="session_auth_server_components"/>
       <PostPageContent post={post}
-                       title="Server Components with Session Auth"
+                       title="Server Components with Session Cookie Proxy"
                        pathPrefix="/session_auth/server_components"/>
     </>
   );

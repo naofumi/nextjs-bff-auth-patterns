@@ -27,7 +27,7 @@ export default async function PostEdit({params}: { params: Promise<{ postId: str
     <>
       <SidebarForTokenAuth me={me} selected="token_auth_server_components"/>
       <PostEditPageContent post={post}
-                           title="Server Components with Token Auth"
+                           title="Server Components with Browser-Held Token Proxy"
                            pathPrefix="/token_auth/server_components"
                            handlerType="action"
                            formHandler={updatePostActionWithTokenAuth} />
