@@ -16,8 +16,6 @@ export default function SidebarForTokenAuth({me, selected}: { me: Me | null, sel
               {me.email}
             </div>
             <form action={handleTokenAuthLogoutAction}>
-              <input type="hidden" name="_method" value="DELETE"/>
-
               <button type="submit" className="btn btn--primary btn--sm">ログアウト</button>
             </form>
           </>

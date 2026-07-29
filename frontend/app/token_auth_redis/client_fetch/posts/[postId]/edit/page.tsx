@@ -18,7 +18,6 @@ export default function PostEdit({params}: { params: Promise<{ postId: string }>
     const formData = new FormData(event.currentTarget)
     const title = formData.get("title") as string
     const body = formData.get("body") as string
-    const postId = formData.get("postId") as string
 
     await fetchDataFromRouteHandlerForClient(`/posts/${postId}`, {
       method: "PATCH",

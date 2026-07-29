@@ -18,8 +18,6 @@ export default function SidebarForSessionAuth({me, selected}: { me: Me | null, s
                 {me.email}
               </div>
               <form action={handleLogoutAction}>
-                <input type="hidden" name="_method" value="DELETE"/>
-
                 <button type="submit" className="btn btn--primary btn--sm">ログアウト</button>
               </form>
             </>

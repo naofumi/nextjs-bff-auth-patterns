@@ -5,7 +5,7 @@ export default async function NextWithAuthPage() {
 
   return (<>
     <SidebarForTokenAuth me={null} selected="token_auth_server_components"/>
-    <main className="main">
+    <main className="main login-page">
       <div className="card w-md mx-auto">
         <h1 className="head1">Login <span className="head1--technology">for Token Auth</span></h1>
 

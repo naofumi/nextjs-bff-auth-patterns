@@ -23,7 +23,7 @@ export default function SidebarContent({selected, children}: { selected: Selecte
         <a href={`${process.env.NEXT_PUBLIC_BACKEND_HOST}/posts`}
            className={`top-navigation__link top-navigation__link--session-auth`}>Rails (ERB)</a>
         <a href={`${process.env.NEXT_PUBLIC_BACKEND_HOST}/react/posts`}
-           className={`top-navigation__link top-navigation__link--session-auth`}>Rails (React)</a>
+           className={`top-navigation__link top-navigation__link--session-auth`}>Rails (React SPA)</a>
         <Link href="/session_auth/server_components/posts"
               className={`top-navigation__link top-navigation__link--session-auth ${selected === 'session_auth_server_components' ? 'top-navigation__link--selected' : ''}`}>Server
           Components</Link>

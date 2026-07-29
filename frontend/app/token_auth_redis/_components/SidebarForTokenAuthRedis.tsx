@@ -16,8 +16,6 @@ export default function SidebarForTokenAuthRedis({me, selected}: { me: Me | null
               {me.email}
             </div>
             <form action={handleTokenAuthRedisLogoutAction}>
-              <input type="hidden" name="_method" value="DELETE"/>
-
               <button type="submit" className="btn btn--primary btn--sm">ログアウト</button>
             </form>
           </>

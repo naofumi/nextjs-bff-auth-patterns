@@ -46,7 +46,6 @@ export default function PostEditPageContent(
         <div className="attributes-grid mt-6">
           <div className="attributes-grid__label">ID:</div>
           <div className="attributes-grid__value">{post.id}</div>
-          <input type="hidden" name="postId" value={post.id}/>
           <div className="attributes-grid__label">Title:</div>
           <div className="attributes-grid__value"><input type="text" name="title"defaultValue={post.title} className="input"/>
           </div>
