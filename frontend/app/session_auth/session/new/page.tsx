@@ -1,9 +1,10 @@
 import SidebarForTokenAuth from "@/app/session_auth/_components/SidebarForSessionAuth"
+import InitializeRailsSession from "@/app/session_auth/_components/InitializeRailsSession"
 import {handleSessionAuthLoginAction} from "@/app/session_auth/session/server_actions"
 
-export default async function NextWithAuthPage() {
-
+export default function NextWithAuthPage() {
   return (<>
+    <InitializeRailsSession/>
     <SidebarForTokenAuth me={null} selected="session_auth_server_components"/>
     <main className="main login-page">
       <div className="card w-md mx-auto">
