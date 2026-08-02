@@ -19,3 +19,19 @@ export async function updatePostActionWithTokenAuth(formData: FormData) {
 
   redirect(`/token_auth/server_components/posts/${postId}`)
 }
+
+export async function createPostActionWithTokenAuth(formData: FormData) {
+  const title = formData.get("title") as string
+  const body = formData.get("body") as string
+
+  const {data}: {data: {id: string}} = await fetchDataFromRailsForServerWithTokenAuth(`/posts`, {
+    method: "POST",
+    body: JSON.stringify({
+      post: {
+        title, body
+      }
+    }), json: true
+  })
+
+  redirect(`/token_auth/server_components/posts/${data.id}`)
+}
