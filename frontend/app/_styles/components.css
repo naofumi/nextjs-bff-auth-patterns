@@ -36,9 +36,17 @@
         padding: 8px;
     }
 
+    .top-navigation__section--danger {
+        background-color: var(--danger-light-color);
+    }
+
     .top-navigation__section-title {
         font-weight: bold;
         padding: 8px 0;
+    }
+
+    .top-navigation__section-title--danger {
+        color: var(--danger-color);
     }
 
     .top-navigation__link {
@@ -68,6 +76,11 @@
 
     .top-navigation__link--token-auth-redis {
         border-left: 8px solid var(--token-auth-redis-color);
+    }
+
+    .top-navigation__link--evil {
+        border-left: 8px solid var(--danger-color);
+        color: var(--danger-color);
     }
 
     .top-navigation__link--selected {
@@ -248,6 +261,7 @@
 
     .input--textarea {
         field-sizing: content;
+        min-height: 52px;
     }
 
     .inputable {

@@ -4,6 +4,7 @@ Rails.application.routes.draw do
   resource :csrf_token
   resource :auth_token
   resources :posts
+  resource :fixture, only: %i[ create ]
   get "react(/*path)", to: "react#index", as: :react_app
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 

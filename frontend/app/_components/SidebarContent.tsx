@@ -49,6 +49,11 @@ export default function SidebarContent({selected, children}: { selected: Selecte
               className={`top-navigation__link top-navigation__link--token-auth-redis ${selected === 'token_auth_redis_client_fetch' ? 'top-navigation__link--selected' : ''}`}>Client
           Fetch (via Route Handlers)</Link>
       </div>
+      <div className="top-navigation__section top-navigation__section--danger">
+        <div className="top-navigation__section-title top-navigation__section-title--danger">Evil</div>
+        <a href="https://evil.app.localhost/"
+           className={`top-navigation__link top-navigation__link--evil`}>CSRF Attack site</a>
+      </div>
     </nav>
     <div className="px-2 w-full">
       {children}

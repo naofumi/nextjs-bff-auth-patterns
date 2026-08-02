@@ -5,6 +5,7 @@ type Method = "GET" | "POST" | "PUT" | "PATCH" | "DELETE"
 
 type Options = {
   method?: Method
+  contentType?: "application/json" | "multipart/form-data" | "application/x-www-form-urlencoded"
   body?: BodyInit | null
   json?: boolean
 }
@@ -38,6 +39,5 @@ async function fetchOptions(options: Options) {
   if (options.json !== false) {
     optionsForFetch.headers = {...optionsForFetch.headers, "Content-Type": "application/json"}
   }
-
   return optionsForFetch
 }

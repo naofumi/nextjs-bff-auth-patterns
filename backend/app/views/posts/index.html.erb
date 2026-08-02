@@ -6,9 +6,17 @@
   <h1 class="head1 head1--technology">
     Rails ERB with Session Auth
   </h1>
-  <p class="subtitle mt-6">
-    Authentication using Rails session cookies.
-  </p>
+
+  <div style="display: flex; justify-content: space-between;margin-right: 8px;" class="mt-6">
+    <p class="subtitle">
+      Authentication using Rails session cookies.
+    </p>
+    <div>
+      <%= form_with url: fixture_path, method: :post do |form| %>
+        <%= form.submit "Reset fixtures", class: "btn btn--primary btn--sm" %>
+      <% end %>
+    </div>
+  </div>
 
   <h2 class="head2 mt-6">Posts</h2>
 

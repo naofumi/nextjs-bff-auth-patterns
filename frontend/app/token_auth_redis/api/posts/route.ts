@@ -13,8 +13,8 @@ export async function GET(_req: NextRequest) {
 // read either the session cookie or the response.
 export async function POST(req: NextRequest) {
   const formData = await req.formData()
-  const title = formData.get("post[title]")
-  const body = formData.get("post[body]")
+  const title = formData.get("title")
+  const body = formData.get("body")
 
   return fetchDataFromRailsForRouteHandlerWithToken("/posts", {
     method: "POST",

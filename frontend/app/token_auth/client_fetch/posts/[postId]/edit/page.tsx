@@ -16,12 +16,11 @@ export default function PostEdit({params}: { params: Promise<{ postId: string }>
   async function handlePostUpdate(event: React.SubmitEvent<HTMLFormElement>) {
     event.preventDefault()
     const formData = new FormData(event.currentTarget)
-    const title = formData.get("title") as string
-    const body = formData.get("body") as string
 
     await fetchDataFromRouteHandlerForClient(`/posts/${postId}`, {
       method: "PATCH",
-      body: JSON.stringify({post: {title, body}}),
+      body: formData,
+      json: false,
     })
 
     redirect(`/token_auth/client_fetch/posts/${postId}`)

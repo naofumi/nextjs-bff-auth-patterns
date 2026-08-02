@@ -13,7 +13,13 @@ export async function PATCH(req: NextRequest, {params}: { params: Promise<{ post
     return invalidOriginResponse
   }
 
+  const formData = await req.formData()
+  const title = formData.get("title")
+  const body = formData.get("body")
+
   const {postId} = await params;
-  const body = await req.text()
-  return fetchDataFromRailsForRouteHandlerWithToken(`/posts/${postId}`, {method: "PATCH", body})
+  return fetchDataFromRailsForRouteHandlerWithToken(`/posts/${postId}`, {
+    method: "PATCH",
+    body: JSON.stringify({post: {title, body}}),
+  })
 }

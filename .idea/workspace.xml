@@ -18,7 +18,7 @@
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
   <component name="EmbeddingIndexingInfo">
-    <option name="cachedIndexableFilesCount" value="270" />
+    <option name="cachedIndexableFilesCount" value="271" />
     <option name="fileBasedEmbeddingIndicesEnabled" value="true" />
   </component>
   <component name="FileTemplateManagerImpl">
@@ -62,7 +62,7 @@
     "js.debugger.nextJs.config.created.server": "true",
     "junie.onboarding.icon.badge.shown": "true",
     "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "/Users/nao/ProgrammingProjects/NextJS/antipatterns/next-authentication-patterns/frontend/app/session_auth",
+    "last_opened_file_path": "/Users/nao/ProgrammingProjects/NextJS/antipatterns/next-authentication-patterns/frontend/app/token_auth_redis/server_components",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
@@ -98,11 +98,11 @@
   </component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/frontend/app/token_auth_redis/server_components" />
+      <recent name="$PROJECT_DIR$/frontend/app/_components" />
+      <recent name="$PROJECT_DIR$/backend/app/controllers" />
       <recent name="$PROJECT_DIR$/frontend/app/session_auth" />
       <recent name="$PROJECT_DIR$/backend/app/javascript/react/pages" />
-      <recent name="$PROJECT_DIR$/backend/app/javascript/react/components" />
-      <recent name="$PROJECT_DIR$/frontend/app" />
-      <recent name="$PROJECT_DIR$/frontend/app/token_auth" />
     </key>
     <key name="es6.move.members.recent.items">
       <recent name="$PROJECT_DIR$/frontend/app/utilities/token_fetch.ts" />
@@ -112,11 +112,11 @@
       <recent name="$PROJECT_DIR$/frontend/app/client/posts/[postId]/edit/handleSubmit.tsx" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/frontend/app/token_auth_redis/server_components/posts" />
       <recent name="$PROJECT_DIR$/backend/app/javascript/react/utilities" />
       <recent name="$PROJECT_DIR$/backend/app/javascript/react" />
       <recent name="$PROJECT_DIR$/backend/app/javascript/react/pages/posts" />
       <recent name="$PROJECT_DIR$/frontend/app/_lib" />
-      <recent name="$PROJECT_DIR$/frontend/app/token_auth_redis/api" />
     </key>
   </component>
   <component name="RubyModuleManagerSettings">
@@ -177,7 +177,7 @@
       <workItem from="1785113880927" duration="27000" />
       <workItem from="1785113925205" duration="1115000" />
       <workItem from="1785115057578" duration="33326000" />
-      <workItem from="1785211472052" duration="34543000" />
+      <workItem from="1785211472052" duration="50592000" />
     </task>
     <task id="LOCAL-00001" summary="Stuff for FE">
       <option name="closed" value="true" />
@@ -515,7 +515,15 @@
       <option name="project" value="LOCAL" />
       <updated>1785337855612</updated>
     </task>
-    <option name="localTasksCounter" value="43" />
+    <task id="LOCAL-00043" summary="CSRF attack preliminary">
+      <option name="closed" value="true" />
+      <created>1785370848412</created>
+      <option name="number" value="00043" />
+      <option name="presentableId" value="LOCAL-00043" />
+      <option name="project" value="LOCAL" />
+      <updated>1785370848412</updated>
+    </task>
+    <option name="localTasksCounter" value="44" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -562,6 +570,7 @@
     <MESSAGE value="Save README.md" />
     <MESSAGE value="React modifications" />
     <MESSAGE value="Stuff" />
-    <option name="LAST_COMMIT_MESSAGE" value="Stuff" />
+    <MESSAGE value="CSRF attack preliminary" />
+    <option name="LAST_COMMIT_MESSAGE" value="CSRF attack preliminary" />
   </component>
 </project>

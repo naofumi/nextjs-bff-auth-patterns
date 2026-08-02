@@ -17,6 +17,11 @@ export default function PostsPageContent(
     <p className="subtitle mt-6">{description}</p>
     <h2 className="head2 mt-6">Posts</h2>
 
+    <div className="controls-box">
+      <div></div>
+      <div><Link href={`${pathPrefix}/posts/new`} className="link link--primary">新規ページを作成</Link></div>
+    </div>
+
     <table className="table mt-6">
       <thead>
       <tr>
