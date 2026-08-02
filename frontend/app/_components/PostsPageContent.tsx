@@ -19,7 +19,7 @@ export default function PostsPageContent(
 
     <div className="controls-box">
       <div></div>
-      <div><Link href={`${pathPrefix}/posts/new`} className="link link--primary">新規ページを作成</Link></div>
+      <div><Link href={`${pathPrefix}/posts/new`} className="link link--primary">新規ポストを作成</Link></div>
     </div>
 
     <table className="table mt-6">

@@ -1,11 +1,17 @@
-<% content_for :title, "New post" %>
+<% content_for :title, " Create post" %>
 
-<h1>New post</h1>
+<main class="main">
+  <h1 class="head1 head1--technology">
+    Rails ERB with Session Auth
+  </h1>
+  <h2 class="head2 mt-6">
+    Post Create
+  </h2>
 
-<%= render "form", post: @post %>
+  <div class="controls-box">
+    <div></div>
+    <div><%= link_to "登録を中止する", posts_path, class: "link link--primary" %></div>
+  </div>
+  <%= render "form", post: @post, new: true %>
+</main>
 
-<br>
-
-<div>
-  <%= link_to "Back to posts", posts_path %>
-</div>

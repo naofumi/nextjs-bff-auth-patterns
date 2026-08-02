@@ -12,16 +12,20 @@
   <% end %>
 
   <div class="attributes-grid mt-6">
-    <div class="attributes-grid__label">ID:</div>
-    <div class="attributes-grid__value"><%= post.id %></div>
+    <% unless local_assigns[:new] %>
+      <div class="attributes-grid__label">ID:</div>
+      <div class="attributes-grid__value"><%= post.id %></div>
+    <% end %>
     <div class="attributes-grid__label">Title:</div>
     <div class="attributes-grid__value">
       <%= form.text_field :title, class: "input" %>
     </div>
-    <div class="attributes-grid__label">Create At:</div>
-    <div class="attributes-grid__value">
-      <%= l post.created_at %>
-    </div>
+    <% unless local_assigns[:new] %>
+      <div class="attributes-grid__label">Create At:</div>
+      <div class="attributes-grid__value">
+        <%= l post.created_at %>
+      </div>
+    <% end %>
     <div class="attributes-grid__label">Body:</div>
     <div class="attributes-grid__value">
       <%= form.textarea :body, class: "input input--textarea" %>
@@ -31,7 +35,11 @@
   <div class="controls-box">
     <div></div>
     <div>
-      <%= form.submit '保存する', class: "btn btn--primary" %>
+      <% if local_assigns[:new] %>
+        <%= form.submit '登録する', class: "btn btn--primary" %>
+      <% else %>
+        <%= form.submit '保存する', class: "btn btn--primary" %>
+      <% end %>
     </div>
   </div>
 <% end %>
