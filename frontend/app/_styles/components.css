@@ -361,6 +361,10 @@
         gap: 16px;
     }
 
+    .sidebar-layout__main {
+        padding-right: 16px;
+    }
+
     .login-page {
         display: flex;
         flex-direction: column;
