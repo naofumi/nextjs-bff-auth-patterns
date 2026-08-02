@@ -1,6 +1,6 @@
 import {fetchDataFromRailsForServerWithSessionAuth} from "@/app/session_auth/server_components/fetcher"
 import SidebarForSessionAuth from "@/app/session_auth/_components/SidebarForSessionAuth"
-import {handleSubmitActionWithSessionAuth} from "@/app/session_auth/server_components/posts/server_actions"
+import {updatePostActionWithSessionAuth} from "@/app/session_auth/server_components/posts/server_actions"
 import PostEditPageContent from "@/app/_components/PostEditPageContent"
 
 type Post = {
@@ -30,7 +30,7 @@ export default async function PostEdit({params}: { params: Promise<{ postId: str
                            title="Server Components with Session Cookie Proxy"
                            pathPrefix="/session_auth/server_components"
                            handlerType="action"
-                           formHandler={handleSubmitActionWithSessionAuth} />
+                           formHandler={updatePostActionWithSessionAuth} />
     </>
   );
 }

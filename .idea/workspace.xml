@@ -177,7 +177,7 @@
       <workItem from="1785113880927" duration="27000" />
       <workItem from="1785113925205" duration="1115000" />
       <workItem from="1785115057578" duration="33326000" />
-      <workItem from="1785211472052" duration="51654000" />
+      <workItem from="1785211472052" duration="52005000" />
     </task>
     <task id="LOCAL-00001" summary="Stuff for FE">
       <option name="closed" value="true" />
@@ -539,7 +539,15 @@
       <option name="project" value="LOCAL" />
       <updated>1785635321164</updated>
     </task>
-    <option name="localTasksCounter" value="46" />
+    <task id="LOCAL-00046" summary="Added more new pages for CSRF demo">
+      <option name="closed" value="true" />
+      <created>1785636183925</created>
+      <option name="number" value="00046" />
+      <option name="presentableId" value="LOCAL-00046" />
+      <option name="project" value="LOCAL" />
+      <updated>1785636183925</updated>
+    </task>
+    <option name="localTasksCounter" value="47" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -563,7 +571,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Stuff for FE" />
     <MESSAGE value="Stuff for BE" />
     <MESSAGE value="Install redis" />
     <MESSAGE value="Install redis client" />
@@ -588,6 +595,7 @@
     <MESSAGE value="Stuff" />
     <MESSAGE value="CSRF attack preliminary" />
     <MESSAGE value="CSRF attack" />
-    <option name="LAST_COMMIT_MESSAGE" value="CSRF attack" />
+    <MESSAGE value="Added more new pages for CSRF demo" />
+    <option name="LAST_COMMIT_MESSAGE" value="Added more new pages for CSRF demo" />
   </component>
 </project>

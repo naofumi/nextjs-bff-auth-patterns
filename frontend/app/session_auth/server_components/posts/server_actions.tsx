@@ -4,12 +4,7 @@ import {fetchDataFromRailsForServerWithSessionAuth} from "@/app/session_auth/ser
 import {redirect} from "next/navigation"
 import "server-only"
 
-export async function handleSubmitActionWithSessionAuth(formData: FormData) {
-  const postId = await submitUpdatePost(formData)
-  redirect(`/session_auth/server_components/posts/${postId}`)
-}
-
-async function submitUpdatePost(formData: FormData) {
+export async function updatePostActionWithSessionAuth(formData: FormData) {
   const title = formData.get("title") as string
   const body = formData.get("body") as string
   const postId = formData.get("postId") as string
@@ -32,5 +27,25 @@ async function submitUpdatePost(formData: FormData) {
       }
     }), json: true
   })
-  return postId
+
+  redirect(`/session_auth/server_components/posts/${postId}`)
+}
+
+export async function createPostActionWithSessionAuth(formData: FormData) {
+  const title = formData.get("title") as string
+  const body = formData.get("body") as string
+  const {csrfToken} = (await fetchDataFromRailsForServerWithSessionAuth("/csrf_token")).data
+
+  const {data}: {data: {id: string}} = await fetchDataFromRailsForServerWithSessionAuth("/posts", {
+    method: "POST",
+    csrfToken,
+    body: JSON.stringify({
+      post: {
+        title, body
+      }
+    }),
+    json: true,
+  })
+
+  redirect(`/session_auth/server_components/posts/${data.id}`)
 }
