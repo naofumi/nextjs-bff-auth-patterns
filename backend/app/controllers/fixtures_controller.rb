@@ -1,4 +1,6 @@
 class FixturesController < ApplicationController
+  before_action :authenticate_user!
+
   def create
     system "bin/rails db:fixtures:load RAILS_ENV=#{Rails.env}"
 

@@ -24,6 +24,11 @@ export function PostsPage() {
 
       <h2 className="head2 mt-6">Posts</h2>
 
+      <div className="controls-box">
+        <div></div>
+        <div><Link to={`/posts/new`} className="link link--primary">新規ポストを作成</Link></div>
+      </div>
+
       <table className="table mt-6">
         <thead>
         <tr>
