@@ -36,6 +36,18 @@
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
+  <component name="GitHubPullRequestSearchHistory"><![CDATA[{
+  "lastFilter": {
+    "state": "OPEN",
+    "assignee": "naofumi"
+  }
+}]]></component>
+  <component name="GithubPullRequestsUISettings"><![CDATA[{
+  "selectedUrlAndAccountId": {
+    "url": "https://github.com/naofumi/nextjs-bff-auth-patterns.git",
+    "accountId": "02edad94-d3bc-4fb6-87b9-65df24e2cc99"
+  }
+}]]></component>
   <component name="McpProjectServerCommands">
     <commands />
     <urls />
@@ -183,14 +195,6 @@
       <workItem from="1785113925205" duration="1115000" />
       <workItem from="1785115057578" duration="33326000" />
       <workItem from="1785211472052" duration="54075000" />
-    </task>
-    <task id="LOCAL-00002" summary="Stuff for BE">
-      <option name="closed" value="true" />
-      <created>1779506211421</created>
-      <option name="number" value="00002" />
-      <option name="presentableId" value="LOCAL-00002" />
-      <option name="project" value="LOCAL" />
-      <updated>1779506211421</updated>
     </task>
     <task id="LOCAL-00003" summary="Stuff">
       <option name="closed" value="true" />
@@ -576,7 +580,15 @@
       <option name="project" value="LOCAL" />
       <updated>1785726115622</updated>
     </task>
-    <option name="localTasksCounter" value="51" />
+    <task id="LOCAL-00051" summary="Brush ups">
+      <option name="closed" value="true" />
+      <created>1786457170687</created>
+      <option name="number" value="00051" />
+      <option name="presentableId" value="LOCAL-00051" />
+      <option name="project" value="LOCAL" />
+      <updated>1786457170687</updated>
+    </task>
+    <option name="localTasksCounter" value="52" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
