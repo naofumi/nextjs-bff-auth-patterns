@@ -36,7 +36,7 @@ async function fetchOptions(options: Options) {
   if (options.body) {
     optionsForFetch.body = options.body
   }
-  if (options.json !== false) {
+  if (options.json) {
     optionsForFetch.headers = {...optionsForFetch.headers, "Content-Type": "application/json"}
   }
   return optionsForFetch

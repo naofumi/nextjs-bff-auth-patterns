@@ -36,6 +36,14 @@ export async function handleTokenAuthRedisLoginAction(formData: FormData) {
   } else {
     const sessionId = randomUUID()
 
+    cookieStore.set(TOKEN_AUTH_REDIS_SESSION_COOKIE_NAME, sessionId, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production" || process.env.NODE_ENV === "development",
+      sameSite: "lax",
+      path: "/",
+      maxAge: SESSION_TTL_SECONDS,
+    })
+
     await redis.set(
       `${TOKEN_AUTH_REDIS_SESSION_KEY_PREFIX}${sessionId}`,
       data.auth_token,
@@ -46,14 +54,6 @@ export async function handleTokenAuthRedisLoginAction(formData: FormData) {
         },
       }
     )
-
-    cookieStore.set(TOKEN_AUTH_REDIS_SESSION_COOKIE_NAME, sessionId, {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === "production" || process.env.NODE_ENV === "development",
-      sameSite: "lax",
-      path: "/",
-      maxAge: SESSION_TTL_SECONDS,
-    })
 
     redirect('/token_auth_redis/server_components/posts')
   }

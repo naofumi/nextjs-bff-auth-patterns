@@ -18,7 +18,7 @@
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
   <component name="EmbeddingIndexingInfo">
-    <option name="cachedIndexableFilesCount" value="279" />
+    <option name="cachedIndexableFilesCount" value="283" />
     <option name="fileBasedEmbeddingIndicesEnabled" value="true" />
   </component>
   <component name="FileTemplateManagerImpl">
@@ -183,14 +183,6 @@
       <workItem from="1785113925205" duration="1115000" />
       <workItem from="1785115057578" duration="33326000" />
       <workItem from="1785211472052" duration="54075000" />
-    </task>
-    <task id="LOCAL-00001" summary="Stuff for FE">
-      <option name="closed" value="true" />
-      <created>1779506106508</created>
-      <option name="number" value="00001" />
-      <option name="presentableId" value="LOCAL-00001" />
-      <option name="project" value="LOCAL" />
-      <updated>1779506106508</updated>
     </task>
     <task id="LOCAL-00002" summary="Stuff for BE">
       <option name="closed" value="true" />
@@ -576,7 +568,15 @@
       <option name="project" value="LOCAL" />
       <updated>1785674058120</updated>
     </task>
-    <option name="localTasksCounter" value="50" />
+    <task id="LOCAL-00050" summary="Brush ups">
+      <option name="closed" value="true" />
+      <created>1785726115622</created>
+      <option name="number" value="00050" />
+      <option name="presentableId" value="LOCAL-00050" />
+      <option name="project" value="LOCAL" />
+      <updated>1785726115622</updated>
+    </task>
+    <option name="localTasksCounter" value="51" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -600,7 +600,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Stuff&#10;Install redis client" />
     <MESSAGE value="Use has_secure_password" />
     <MESSAGE value="Harden auth_tokens_controller with TTL and better configuration" />
     <MESSAGE value="Remove Users and other security related issues" />
@@ -625,6 +624,7 @@
     <MESSAGE value="Added more new pages for CSRF demo on session_auth" />
     <MESSAGE value="Set sessions before login form submission." />
     <MESSAGE value="Prevent login form submission before Rails session is initialized." />
-    <option name="LAST_COMMIT_MESSAGE" value="Prevent login form submission before Rails session is initialized." />
+    <MESSAGE value="Brush ups" />
+    <option name="LAST_COMMIT_MESSAGE" value="Brush ups" />
   </component>
 </project>

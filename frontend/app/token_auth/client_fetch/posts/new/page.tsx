@@ -13,11 +13,12 @@ export default function PostNew() {
   async function handlePostCreate(event: React.SubmitEvent<HTMLFormElement>) {
     event.preventDefault()
     const formData = new FormData(event.currentTarget)
+    const title = formData.get("title")
+    const body = formData.get("body")
 
     const {data}: { data: { id: string } | null } = await fetchDataFromRouteHandlerForClient(`/posts`, {
       method: "POST",
-      body: formData,
-      json: false,
+      body: JSON.stringify({post: {title, body}}),
     })
 
     redirect(`/token_auth/client_fetch/posts/${data?.id}`)

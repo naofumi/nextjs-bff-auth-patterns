@@ -17,17 +17,20 @@ export default function PostEdit({params}: { params: Promise<{ postId: string }>
     event.preventDefault()
     const formData = new FormData(event.currentTarget)
     const postId = formData.get("postId") as string
+    const title = formData.get("title")
+    const body = formData.get("body")
 
     await fetchDataFromRouteHandlerForClient(`/posts/${postId}`, {
       method: "PATCH",
-      body: formData,
-      json: false
+      body: JSON.stringify({post: {title, body}}),
     })
 
     redirect(`/token_auth_redis/client_fetch/posts/${postId}`)
   }
 
-  if (!me || !post) { return <LoaderScreen /> }
+  if (!me || !post) {
+    return <LoaderScreen/>
+  }
 
   return (
     <>
@@ -36,7 +39,7 @@ export default function PostEdit({params}: { params: Promise<{ postId: string }>
                            title="Client Fetch with Server-Held Token Proxy"
                            pathPrefix="/token_auth_redis/client_fetch"
                            handlerType="onSubmit"
-                           formHandler={handlePostUpdate} />
+                           formHandler={handlePostUpdate}/>
     </>
   );
 }

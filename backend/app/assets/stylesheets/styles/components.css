@@ -58,11 +58,12 @@
         padding: 4px 16px;
 
         &:hover {
-            color: var(--primary-color);
+            color: var(--gray-dark-color);
         }
 
         &:active {
-            background-color: var(--primary-light-color);
+            color: var(--gray-dark-color);
+            background-color: var(--gray-light-color);
         }
     }
 
@@ -84,13 +85,12 @@
     }
 
     .top-navigation__link--selected {
-        color: var(--white-color);
-        background-color: var(--primary-color);
+        color: var(--black-color);
+        background-color: var(--gray-light-color);
 
         &:hover {
-            color: var(--white-color);
+            color: var(--black-color);
         }
-
     }
 
 
@@ -359,6 +359,10 @@
         display: grid;
         grid-template-columns: var(--sidebar-width) 1fr;
         gap: 16px;
+    }
+
+    .sidebar-layout__main {
+        padding-right: 16px;
     }
 
     .login-page {

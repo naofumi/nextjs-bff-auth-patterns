@@ -47,6 +47,9 @@ async function fetchOptions(options: Options) {
     method: options.method || "GET",
   }
 
+  // Browser cookies are retrieved in the `cookie` variable and transferred
+  // to the `optionsForFetch.headers` object so that they will be sent in the
+  // request to the Rails server.
   const cookie = (await headers()).get("cookie");
   if (cookie) {
     optionsForFetch.headers = {...optionsForFetch.headers, cookie: cookie}

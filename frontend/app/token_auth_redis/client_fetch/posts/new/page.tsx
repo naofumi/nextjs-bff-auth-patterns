@@ -13,11 +13,14 @@ export default function PostNew() {
   async function handlePostCreate(event: React.SubmitEvent<HTMLFormElement>) {
     event.preventDefault()
     const formData = new FormData(event.currentTarget)
+    const title = formData.get('title') as string
+    const body = formData.get('body') as string
 
+    // Note that this request will send an empty Content-Type header and will not trigger
+    // a CORS preflight request. This makes it susceptible to same-site, cross-origin CSRF attacks.
     const {data}: { data: { id: string } | null } = await fetchDataFromRouteHandlerForClient(`/posts`, {
       method: "POST",
-      body: formData,
-      json: false,
+      body: JSON.stringify({post: {title, body}}),
     })
 
     redirect(`/token_auth_redis/client_fetch/posts/${data?.id}`)

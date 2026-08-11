@@ -1,25 +1,20 @@
 import {fetchDataFromRailsForRouteHandlerWithToken} from "@/app/token_auth/api/_utilities/api_routes_fetch"
 import {NextRequest} from "next/server"
+import {rejectInvalidOrigin} from "@/app/_lib/csrf"
 
 export async function GET() {
   return fetchDataFromRailsForRouteHandlerWithToken(`/posts`)
 }
 
-// Deliberately vulnerable to CSRF for demonstration purposes.
-// This mirrors the token_auth_redis Route Handler and intentionally performs
-// no Origin validation before using the browser-held token.
 export async function POST(req: NextRequest) {
-  const formData = await req.formData()
-  const title = formData.get("title")
-  const body = formData.get("body")
+  const invalidOriginResponse = rejectInvalidOrigin(req)
+  if (invalidOriginResponse) {
+    return invalidOriginResponse
+  }
 
   return fetchDataFromRailsForRouteHandlerWithToken("/posts", {
     method: "POST",
-    body: JSON.stringify({
-      post: {
-        title,
-        body,
-      },
-    }),
+    body: await req.text(),
+    json: true,
   })
 }

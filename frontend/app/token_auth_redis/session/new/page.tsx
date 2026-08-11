@@ -1,10 +1,11 @@
 import SidebarForTokenAuth from "@/app/token_auth/_components/SidebarForTokenAuth"
 import {handleTokenAuthRedisLoginAction} from "@/app/token_auth_redis/session/server_actions"
+import SidebarForTokenAuthRedis from "@/app/token_auth_redis/_components/SidebarForTokenAuthRedis"
 
 export default async function NextWithAuthPage() {
 
   return (<>
-    <SidebarForTokenAuth me={null} selected="token_auth_redis_server_components"/>
+    <SidebarForTokenAuthRedis me={null} selected="token_auth_redis_server_components"/>
     <main className="main login-page">
       <div className="card w-md mx-auto">
         <h1 className="head1">Login <span className="head1--technology">for Token Auth using Redis</span></h1>

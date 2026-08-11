@@ -15,16 +15,12 @@ export default function PostNew() {
     const formData = new FormData(event.currentTarget)
     const title = formData.get("title")
     const body = formData.get("body")
-    const {csrfToken} = (await fetchFromRailsForClient<{csrfToken: string}>("/csrf_token")).data!
+    const {csrfToken} = (await fetchFromRailsForClient<{ csrfToken: string }>("/csrf_token")).data!
 
-    const {data}: {data: {id: string} | null} = await fetchFromRailsForClient("/posts", {
+    const {data}: { data: { id: string } | null } = await fetchFromRailsForClient("/posts", {
       method: "POST",
       csrfToken,
-      body: JSON.stringify({
-        post: {
-          title, body
-        }
-      }),
+      body: JSON.stringify({post: {title, body}}),
       json: true,
     })
 

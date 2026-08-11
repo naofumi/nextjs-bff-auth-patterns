@@ -20,6 +20,8 @@ export async function handleSessionAuthLoginAction(formData: FormData) {
   if (data?.error) {
     redirect("/session_auth/session/new")
   } else {
+    // `relayRailsResponseCookies()` extracts the `Set-Cookie` headers
+    // in the Rails response and transfers them to the Next.js response.
     await relayRailsResponseCookies(headers)
 
     redirect('/session_auth/server_components/posts')
