@@ -2,7 +2,7 @@
   "name": "app",
   "private": true,
   "engines": {
-    "node": ">=20"
+    "node": ">=22.13.0"
   },
   "scripts": {
     "build": "esbuild app/javascript/application.js app/javascript/react.tsx --bundle --sourcemap --format=esm --outdir=app/assets/builds --public-path=/assets",
