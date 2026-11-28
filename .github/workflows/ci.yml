@@ -35,6 +35,7 @@ jobs:
       - run: bin/rails db:test:prepare test
         env:
           RAILS_ENV: test
+          SKIP_JS_BUILD: "1"
 
   frontend:
     name: Next.js CI
@@ -54,3 +55,7 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm run build
+        env:
+          NEXT_PUBLIC_FRONTEND_HOST: https://next.app.localhost
+          NEXT_PUBLIC_BACKEND_HOST: https://rails.app.localhost
+          REDIS_URL: redis://localhost:6379
