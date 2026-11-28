@@ -2,7 +2,7 @@
   "name": "app",
   "private": true,
   "engines": {
-    "node": ">=20"
+    "node": ">=22.13.0"
   },
   "scripts": {
     "build": "esbuild app/javascript/application.js app/javascript/react.tsx --bundle --sourcemap --format=esm --outdir=app/assets/builds --public-path=/assets",
@@ -13,7 +13,7 @@
     "@hotwired/turbo-rails": "^8.0.23",
     "react": "^19.2.4",
     "react-dom": "^19.2.4",
-    "react-router-dom": "7.18.1"
+    "react-router-dom": "7.18.7"
   },
   "devDependencies": {
     "@types/react": "^19.2.17",
