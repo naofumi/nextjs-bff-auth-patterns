@@ -4,6 +4,11 @@ updates:
     directory: /backend
     schedule:
       interval: weekly
+    groups:
+      bundler:
+        applies-to: version-updates
+        patterns:
+          - "*"
 
   - package-ecosystem: npm
     directories:
@@ -11,8 +16,18 @@ updates:
       - /frontend
     schedule:
       interval: weekly
+    groups:
+      npm:
+        applies-to: version-updates
+        patterns:
+          - "*"
 
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: weekly
+    groups:
+      github-actions:
+        applies-to: version-updates
+        patterns:
+          - "*"
