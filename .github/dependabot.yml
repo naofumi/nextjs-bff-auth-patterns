@@ -16,11 +16,19 @@ updates:
       - /frontend
     schedule:
       interval: weekly
+<<<<<<< HEAD
     groups:
       npm:
         applies-to: version-updates
         patterns:
           - "*"
+=======
+    ignore:
+      # typescript-eslint does not support TypeScript 7 yet (see Dependabot #27).
+      - dependency-name: typescript
+        update-types:
+          - "version-update:semver-major"
+>>>>>>> f6dc2b0 (Ignore TypeScript semver-major updates in Dependabot)
 
   - package-ecosystem: github-actions
     directory: /
